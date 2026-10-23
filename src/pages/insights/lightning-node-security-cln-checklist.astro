@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Lightning Network</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Attackers Are Hunting Unpatched Lightning Nodes. Run the CLN Checklist
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        On October 1, Core Lightning posted an urgent security update: attackers are actively targeting nodes running v26.06.7 or earlier. The project is urging an immediate upgrade. Here is the timeline, what is still unknown, and a patch-and-verify checklist to run today.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-10-06">October 6, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        If you run a Core Lightning node, stop reading in a moment and check your version. On October 1 the project posted an urgent security update saying it had received reports of attackers targeting nodes running v26.06.7 or earlier, and urging operators to upgrade immediately. That sentence is doing a lot of work. It does not say which vulnerability is being used. It does not say whether any node has lost funds. What it does tell you is that the window between "we fixed it" and "they are exploiting it" has closed, and that anyone still running an older release is now the low-hanging fruit.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">How September built up to this</h2>
+
+      <p>
+        The warning did not come out of nowhere. On August 13, the Core Lightning team said it had been flooded with AI-generated vulnerability reports, and that triage had confirmed multiple genuine vulnerabilities among the noise. Their advice at the time was to upgrade or run the daemon with the <code class="text-sm bg-slate-100 rounded px-1">--offline</code> flag. Two weeks later, on August 28, version 26.06.7 shipped with security fixes, with the details withheld from the public until September 11. The 26.04 branch was declared end of life at the same time.
+      </p>
+
+      <p>
+        Then the problem refused to stay closed. On September 15 and 16 the team warned that an unresolved problem around experimental features remained. On September 22, version 26.06.8 arrived, patching a set of responsibly disclosed vulnerabilities credited to the Bitcoin Red Team and a dozen independent researchers. Among them: a bug that could crash a node, a memory exhaustion issue in the REST interface, and a channel-closing bug that could trigger a penalty transaction and cost an operator actual funds. Separately, the 25.09 branch received a backport in September, PR #8525, fixing a denial-of-service in the BOLT 8 handshake caused by oversized pong messages, as documented in Bitcoin Optech newsletter #421.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What Core Lightning has not said</h2>
+
+      <p>
+        Now read this part twice. Core Lightning has not disclosed which vulnerability the attackers are using. It has not confirmed any losses, and no victim has come forward publicly. There are no CVEs assigned to any of this; Lightning bugs are tracked through project advisories and Bitcoin Optech rather than the CVE system, so do not expect a numbered entry to search for. That uncertainty is exactly why the threshold matters: you cannot evaluate whether your node is exposed when nobody will say what the attack looks like. The only safe assumption is that anything at 26.06.7 or earlier, and anything on the dead 26.04 branch, is fair game.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The checklist, in order</h2>
+
+      <p>
+        First, establish what you are actually running. <code class="text-sm bg-slate-100 rounded px-1">lightningd --version</code> tells you before you touch anything else, and the <code class="text-sm bg-slate-100 rounded px-1">getinfo</code> RPC call tells you again from inside a running daemon, which matters because the binary on disk and the daemon in memory are not always the same. If you see 26.06.8 or later, you are on the patched side of the line. If you see 26.06.7 or anything lower, or you are on the 26.04 branch, you are inside the warning window and should keep going.
+      </p>
+
+      <p>
+        Second, get the release the right way. Download the signed release tarball from the official Core Lightning repository, verify the Git tag with <code class="text-sm bg-slate-100 rounded px-1">git tag -v</code>, and check the SHA-256 checksum of the tarball against the published value. Verifying signatures takes a minute and it is the difference between installing a fix and installing whatever the mirror you hit was serving. This matters more than usual right now, because attackers who know everyone is rushing to upgrade will be ready for people who download carelessly.
+      </p>
+
+      <p>
+        Third, a detail that trips people up: you do not need to stop the daemon to protect yourself if you cannot upgrade immediately. Running <code class="text-sm bg-slate-100 rounded px-1">--offline</code> disconnects the node from the network while keeping the daemon and your channels intact, which is what the project itself advised on August 13. Stopping lightningd entirely risks missing channel obligations you would rather not miss. Offline mode is the safer pause button.
+      </p>
+
+      <p>
+        Fourth, close the side doors. The experimental-features problem the team flagged in mid-September was still open after the first fix release, and experimental code is where the bugs keep living. Unless you specifically need an experimental feature, disable it. The same logic applies to the REST interface: one of the September 22 fixes was a memory exhaustion bug in exactly that interface. If you run it, bind it to localhost so only local processes can reach it. A REST socket reachable from the wider network is an invitation.
+      </p>
+
+      <p>
+        Fifth, verify that the fix actually took. After upgrading, run <code class="text-sm bg-slate-100 rounded px-1">lightningd --version</code> again, or call <code class="text-sm bg-slate-100 rounded px-1">getinfo</code> against the restarted daemon. A surprising number of "upgrades" fail silently: the package manager rebuilt one binary while systemd restarted another, or the daemon kept running from the old installation directory. The version check after the restart is the step that catches it, and it costs you five seconds.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The bigger picture</h2>
+
+      <p>
+        Step back and the September story is almost a parable about software security in 2026. A wave of AI-generated reports buried real vulnerabilities in noise, the maintainers burned triage time separating signal from slop, and by the time the fixes were sequenced and released, real attackers were already moving. The defenders were drowning in fake reports while the actual exploits went to work. Everyone running a Lightning node is downstream of that fight whether they read a single changelog or not.
+      </p>
+
+      <p>
+        The checklist is deliberately boring, and that is the point. Check the version, verify the download, upgrade, use <code class="text-sm bg-slate-100 rounded px-1">--offline</code> if you must wait, kill the experimental features, keep REST on localhost, and check the version again. A Lightning node holds funds that can be penalized out of existence if its software misbehaves during a channel close. Running a patched, verified release is the minimum the situation demands. The attackers have already done their homework; make sure you have done yours.
+      </p>
+
+      <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Check Your Lightning Setup</h4>
+          <p class="text-sm text-slate-600">Get a structured review of your self-custody spending stack, including whether your Lightning wallet is actually non-custodial and how much trust you are putting in a service provider.</p>
+        </div>
+        <a href="https://cal.com/banitama/15min" class="px-6 py-3 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition-colors uppercase tracking-wider text-center shrink-0">
+          Book a Review
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs text-slate-400 leading-relaxed">
+        Sources: <a href="https://x.com/Core_LN/status/2105835841847242976" class="text-slate-500 underline hover:text-slate-700">Core_LN on X, urgent security update</a> (Oct 2026); <a href="https://crypto.news/bitcoin-lightning-security-alert" class="text-slate-500 underline hover:text-slate-700">crypto.news, "Bitcoin Lightning security alert"</a>; <a href="https://bitcoinops.org/en/newsletters/2026/09/04/" class="text-slate-500 underline hover:text-slate-700">Bitcoin Optech newsletter #421</a>; <a href="https://thebitcoinmanual.com/articles/cln-ai-triggered-security-crisis/" class="text-slate-500 underline hover:text-slate-700">The Bitcoin Manual, "CLN's AI-triggered security crisis"</a>; <a href="https://www.tradingview.com/news/cointelegraph:core-lightning-warns/" class="text-slate-500 underline hover:text-slate-700">Cointelegraph via TradingView, "Core Lightning warns"</a>. This article is for education only and is not security or legal advice.
+      </p>
+    </section>
+  </article>
+</Layout>

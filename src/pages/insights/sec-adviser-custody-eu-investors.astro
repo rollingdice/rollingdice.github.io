@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">US Regulation</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        SEC Adviser Self-Custody Rules — What They Mean for EU Investors
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        The SEC proposed new custody rules for investment advisers, and for the first time Washington wrote detailed conditions under which a professional may hold crypto keys itself. The rules bind US-registered advisers only. They still shape the platforms EU investors use, and they sharpen the case for holding your own keys.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-10-23">October 23, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        On October 1, the Securities and Exchange Commission proposed a sweeping rewrite of the custody rules that govern investment advisers, alongside parallel amendments under the Investment Company Act. Chairman Paul Atkins framed it as modernizing a rulebook written for stocks and bonds so it can govern digital assets. The proposal, press release 2026-100, was published in the Federal Register on October 6, opening a sixty-day comment period that closes December 7, 2026.
+      </p>
+
+      <p>
+        Start with the disclaimer, because most coverage of American financial news skips it. This proposal binds US-registered investment advisers. It has no direct effect on EU residents, on European platforms, or on anyone who holds a non-custodial wallet. It changes no European law. MiCA's Recital 83 still keeps non-custodial wallet providers outside the EU's perimeter, and DAC8 still reports only what flows through exchanges and service providers. So why write about it here? Two reasons. It shapes which platforms and custody models EU investors will find on offer from American firms, and it is the clearest statement yet from a major regulator about how hard it is to hold keys professionally without becoming a custodian.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What the proposal does</h2>
+
+      <p>
+        The core move is familiar from the existing custody rule, extended to crypto. An adviser holding client assets must maintain them with a qualified custodian. For crypto, the proposal designates state-chartered trust companies as qualified custodians, subject to conditions — a nod to the reality that most institutional crypto custody in the United States runs through state trust charters rather than federal bank licenses.
+      </p>
+
+      <p>
+        Then comes the part the industry will fight over. An adviser that wants to hold crypto assets itself — self-custody — is relegated to a fallback. Under proposed Rule 223-1(b)(7), the adviser may only take direct possession when no qualified custodian is reasonably available to hold those assets, and the determination must be reaffirmed every quarter. Cost is not a permissible basis. An adviser cannot read the custody fees and decide its own pocket is cheaper.
+      </p>
+
+      <p>
+        The fallback comes wrapped in conditions that read like a custody regime of their own. The adviser must have sole possession of the key materials. There must be a written agreement with the client that satisfies Uniform Commercial Code Article 8, the commercial code that governs securities entitlements, extended here to crypto holdings. And the adviser must obtain an annual independent internal control report on how it safeguards keys — the kind of engagement a SOC 1 Type 2 audit satisfies. Put plainly, an adviser that self-custodies must operate like a qualified custodian while carrying none of the title.
+      </p>
+
+      <p>
+        One clause deserves to be read twice. If an adviser's client assets sit with a qualified custodian, the adviser may not hold any keys at all. No hot wallet on the side, no small operational balance, no exception for trading convenience. Under the proposal, the choice is binary: either the assets are with a qualified custodian, or the adviser has crossed into the fallback and inherited every condition attached to it.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">A proposal, not a rule</h2>
+
+      <p>
+        Nothing here is law yet. It is a proposal, and the comment period runs until December 7. The words on the record will shape what survives. Expect the advisor industry to push on the quarterly reaffirmation, on the UCC Article 8 agreement, and on the ban on holding keys alongside a qualified custodian arrangement. Expect consumer advocates to push in the other direction. Whatever lands, the adopted rule will not look exactly like this draft, so treat every specific above as the Commission's opening position rather than the final text.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Why an EU investor should care</h2>
+
+      <p>
+        The indirect path runs through the platforms. American crypto firms with adviser arms — the same firms that passport their products into Europe or court European clients from abroad — will have to reshape how their US-regulated entities hold keys. Some will lean fully into qualified custodians and stop touching keys entirely. Others will build the control apparatus the fallback demands: quarterly determinations, Article 8 agreements, annual SOC audits. Either way, the custody practices of US platforms will converge on this rulebook, and custody practices travel. When a global exchange standardizes its self-custody and segregation architecture for its American adviser business, the same rails tend to carry everyone else's assets too.
+      </p>
+
+      <p>
+        There is also the direction-of-travel reading. Washington has now put on paper the proposition that professional self-custody of client keys is an exception to be fenced with conditions, not a default. MiCA's Recital 83 carves non-custodial wallets out of scope; the SEC's proposal fences the professional who holds keys for clients. Read together, the two regimes agree on one thing: the regulated perimeter ends where you, the individual, hold your own keys. Neither regulator proposes to ban that. Both quietly depend on it.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The sovereign path stays open</h2>
+
+      <p>
+        For an EU investor, the practical conclusion is the one this site keeps arriving at. Regulated channels — licensed exchanges, qualified custodians, now condition-wrapped adviser self-custody — are designed for institutions managing other people's money. They come with reporting, counterparties, and rulebooks that will keep tightening. Self-custody outside those channels remains entirely legal in the EU, untouched by MiCA and invisible to DAC8, and now visibly unaffected by this SEC proposal too. A hardware wallet in your own hands has no qualified custodian to find, no quarterly determination to reaffirm, and no annual audit to commission.
+      </p>
+
+      <p>
+        Buy on a licensed venue if you need one, and withdraw to your own keys. Watch which US platforms adapt their custody practices and how, because their choices will ripple into the products Europeans are offered. And read the adopted rule when it lands, because between now and December 7 the text can still move. But do not wait for Washington or Brussels to make the decision for you. The proposal spent twenty pages describing how hard it is to hold keys professionally. You holding your own has never required a rulebook — that is the point of it.
+      </p>
+
+      <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Review Your Custody Setup</h4>
+          <p class="text-sm text-slate-600">Book a 15-minute consultation and get a confidential review of your exchange exposure and self-custody arrangement while the US and EU rulebooks keep moving.</p>
+        </div>
+        <a href="https://cal.com/banitama/15min" class="px-6 py-3 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition-colors uppercase tracking-wider text-center shrink-0">
+          Book a Review
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs text-slate-400">
+        Sources: SEC press release 2026-100 announcing the custody rule proposal (October 1, 2026, remarks of Chairman Paul Atkins); SEC proposed rules, Release IA-7023, under the Investment Advisers Act and Investment Company Act; Federal Register publication 2026-20466 (October 6, 2026), comment period closing December 7, 2026; proposed Rule 223-1(b)(7); analysis by A&O Shearman and K&L Gates insights. This article is for education only and is not legal or tax advice.
+      </p>
+    </section>
+  </article>
+</Layout>

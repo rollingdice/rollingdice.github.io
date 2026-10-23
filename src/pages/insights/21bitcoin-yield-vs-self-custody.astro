@@ -1,0 +1,107 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Self-Custody</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        21bitcoin Pays Interest You Can Take in Bitcoin. It Is Not What the Headline Suggests
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        The Austrian app pays 1.21 percent a year, payable in sats. But the interest is on your euro balance, not your bitcoin, and it comes from a German bank deposit — not from lending your coins. That distinction is the whole story.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-10-23">October 23, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        21bitcoin, the Salzburg-based bitcoin app, now advertises a feature called the Bitcoin Bonus: 1.21 percent annual interest, credited monthly, with the option to take the payout in bitcoin at no conversion fee. The company calls itself the first provider in Europe to pass savings interest on directly in bitcoin. Read the headline quickly and it sounds like the yield-on-bitcoin products that resurface every cycle. It is not, and the difference between what it is and what it sounds like is the lesson European bitcoin holders need right now.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What the product actually is</h2>
+
+      <p>
+        Read the fine print on <a href="https://21bitcoin.app/en/feature/interest-in-bitcoin" class="text-amber-600 font-semibold hover:underline">21bitcoin's own feature page</a> and the mechanics are plain. The 1.21 percent applies to your <strong>euro balance</strong> — the cash sitting in your account waiting for the next savings plan run or limit order. Your bitcoin earns nothing. The interest is provided by Volksbank Raiffeisenbank Bayern Mitte eG, a German cooperative bank that has held a stake in 21bitcoin since 2023 and where customer euros sit in a segregated trust account as an overnight deposit. 21bitcoin passes the bank interest on 1:1 and takes no margin. Interest accrues daily and is credited monthly; you can keep it in euros or take it in sats free of charge. There is no minimum balance, no lock-up, and the rate is variable. The feature is limited to private customers in Germany and Austria.
+      </p>
+
+      <p>
+        Just as important is what the product is not. The FAQ states it directly: neither your bitcoin nor your euros are lent out, and no crypto lending or DeFi strategies generate the yield. The interest comes from a traditional bank deposit, full stop.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Why that distinction matters more than the rate</h2>
+
+      <p>
+        Every yield-on-bitcoin product answers one question: who is using your coins while you are not? The 2022 blowups — Celsius, BlockFi, Voyager — all had the same anatomy. The platform paid eye-catching interest by rehypothecating customer bitcoin, lending it to traders and institutions, and when the borrowers failed, depositors discovered that their account was an unsecured loan with no collateral and no recourse.
+      </p>
+
+      <p>
+        21bitcoin's Bitcoin Bonus has none of that machinery. Nobody borrows your coins. The counterparty is a licensed German bank paying overnight deposit interest — the same mechanism behind the 0.28 percent the average eurozone household earns on sight deposits, just passed through at a better rate. In the taxonomy of crypto yield, this is the benign species.
+      </p>
+
+      <p>
+        Do not let the benign mechanics obscure the custody trade-off, though — it has moved. If you hold bitcoin on 21bitcoin, that bitcoin is custodial. The keys are held by the platform, with custody run through <a href="https://www.bitgo.com/resources/blog/21bitcoin-leverages-bitgo-europe-gmbh-for-regulated-custody/" class="text-amber-600 font-semibold hover:underline">BitGo Europe GmbH</a> and insured coverage advertised at $250 million. Licensing and insurance reduce operational risk. They do not change the fundamental fact: a balance on 21bitcoin is a claim on a company, not a coin you control. The same is true of the euro balance earning the interest.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The MiCA-era frame</h2>
+
+      <p>
+        The regulatory context cuts both ways. 21bitcoin is operated by FIOR Digital GmbH and is authorized as a crypto-asset service provider by Austria's Financial Market Authority under MiCAR, with additional authorization from Germany's BaFin. In a post-MiCA landscape where the field of licensed operators has collapsed from thousands of registered firms to a few hundred CASPs, that is about as regulated as a custodial bitcoin platform gets. I went through what MiCA means for holders in the <a href="/insights/mica-self-custody-eu-bitcoin-survival-guide" class="text-amber-600 font-semibold hover:underline">EU bitcoin survival guide</a>, and the rule of thumb stands: MiCA makes the licensed custodial layer safer and more monitored, and it leaves self-custody entirely outside its perimeter.
+      </p>
+
+      <p>
+        The interest feature itself sits mostly outside MiCA, because it is banking, not crypto. The partner bank withholds 26.375 percent German capital gains tax including the solidarity surcharge before crediting you. If you are an Austrian resident, that withholding does not settle your tax bill; you must declare the interest income yourself, and whether the German tax can be credited depends on double taxation rules in your country. On a €10,000 average balance held for a year, that is €121 gross and about €89 after the German deduction — roughly 123,000 sats at current prices. For comparison, neobrokers like Trade Republic pay 2.50 percent on uninvested cash in plain euros. The 1.21 percent is below market for idle cash; what you give up in rate you get back in automatic fee-free conversion into sats. The product is really an auto-DCA for your interest, not a competitive savings account.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">When is a yield worth the custody risk?</h2>
+
+      <p>
+        Rarely — but this is one of the defensible cases, and it is worth having a test you can apply to any future offer. Three questions.
+      </p>
+
+      <p>
+        First, where does the yield come from? If the answer is a bank deposit, the risk profile is a savings account. If the answer involves lending your coins to traders or "institutional borrowers," you have an unsecured loan dressed as a savings account, and no rate makes that a good trade for coins you care about.
+      </p>
+
+      <p>
+        Second, what does accepting the yield change about your position? Here, almost nothing structural. The euros would sit on the platform anyway between savings plan runs — 21bitcoin's pitch is precisely that this money "already has a purpose." Earning bank interest on money that is already custodied adds a claim on a regulated bank, not a new lending counterparty. Compare that with moving your cold-storage stack onto a platform to chase yield, which converts sovereign coins into an IOU. That trade is almost never worth it.
+      </p>
+
+      <p>
+        Third, what is the yield relative to what you could lose? A 1.21 percent pass-through on idle cash is a rounding error against the downside of any custodial failure. The right frame is not "how much do I earn" but "what am I making myself into" — here, a customer of a MiCAR-licensed broker and a German cooperative bank. Tolerable for working balances. Wrong for savings.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The boundary, again</h2>
+
+      <p>
+        This is the same boundary I keep returning to, whether the subject is <a href="/insights/bitboxapp-lightning-spark-trust-trade-off" class="text-amber-600 font-semibold hover:underline">Lightning in the BitBoxApp</a> or exchange reporting under <a href="/insights/swedish-bitcoin-holders-caught-between-mica-and-skatteverket" class="text-amber-600 font-semibold hover:underline">DAC8 and Skatteverket</a>. Convenience products that keep a shallow balance on a regulated platform are reasonable. Savings that live there are not. The Bitcoin Bonus is a well-constructed product with an unusually honest structure — bank deposit interest, no rehypothecation, no margin skim. It is also a reminder that every sat it pays you arrives because your money is parked where someone else holds the keys.
+      </p>
+
+      <p>
+        So the correction to the headline is the takeaway: 21bitcoin does not pay interest on bitcoin. It pays bank interest on euros and lets you collect it in bitcoin. Keep the vault cold, let the waiting money earn its modest sats if you like, and treat any product promising yield on the coins themselves as the red flag it has earned a reputation for being.
+      </p>
+
+      <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Review Your Bitcoin Custody Setup</h4>
+          <p class="text-sm text-slate-600">Book a 15-minute consultation and get a confidential review of your wallet, backup, and reporting exposure under MiCA and DAC8.</p>
+        </div>
+        <a href="https://cal.com/banitama/15min" class="px-6 py-3 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition-colors uppercase tracking-wider text-center shrink-0">
+          Book a Review
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs text-slate-400">
+        Sources: 21bitcoin Bitcoin Bonus feature page and blog announcement (21bitcoin.app), Trending Topics coverage of the Bitcoin Bonus launch, Bitcoin Magazine coverage, BitGo blog on BitGo Europe GmbH custody for 21bitcoin, ECB interest rate statistics on eurozone overnight deposits, Handelsblatt on Trade Republic rates. Interest rate figures as of October 2026; the rate is variable and subject to change. This article is for education only and is not investment, legal, or tax advice.
+      </p>
+    </section>
+  </article>
+</Layout>

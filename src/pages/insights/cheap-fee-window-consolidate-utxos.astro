@@ -1,0 +1,97 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Bitcoin Security</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Fees Are Near the Floor: Do the Boring Custody Work Now
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        Mempool fees are sitting at the minimum, so the structural work you have been putting off — consolidating dusty UTXOs, setting up and rehearsing multisig, opening Lightning channels — costs a fraction of what it does in a busy mempool. Here is why the cheapest time to fix your custody is when nobody is talking about fees.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-10-23">October 23, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        Most fee commentary is written when fees are spiking, because that is when it feels urgent. This is the opposite piece. As I write this, mempool.space shows recommended fees of 4 sat/vB for the fastest confirmation, 3 sat/vB for a half-hour target, 1 sat/vB for a one-hour target, and 1 sat/vB as the minimum relay fee. With bitcoin trading around $81,067 (roughly €72,509) and the chain at around block 972,000, the mempool is quiet and blocks are clearing at the floor. A window like this will not announce itself. It will just close.
+      </p>
+
+      <p>
+        So let me be plain about what this article is. It is not trading advice, and it is not a prediction about where the price goes next. It is about custody — the plumbing of holding your own keys — and the simple arithmetic that says certain one-time jobs cost twenty times less when fees are at the floor than when the mempool is congested. If you have been meaning to do any of the three things below, the window is now.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Why consolidation is cheap right now</h2>
+
+      <p>
+        If you have been stacking for a few years, your wallet probably holds dozens or hundreds of UTXOs: small deposits from DCA buys, remnant change from old spends, dust from rounding. Each one is a line in your wallet, but more importantly, each one is a future input. When you eventually spend, the transaction has to reference every input it consumes, and inputs are by far the heaviest part of a transaction's size.
+      </p>
+
+      <p>
+        A realistic example. Say you have twenty UTXOs you want to merge into one clean output. A transaction with twenty inputs and one output weighs roughly 3,000 vBytes once you account for signatures and scripts. At today's 1 sat/vB, that costs about 3,000 sats — around $2.50. In a congested period, when people were paying 20 sat/vB to get confirmed, the identical transaction cost about 60,000 sats, or roughly $49. Same coins, same move, twenty times the price. The only variable is when you did it.
+      </p>
+
+      <p>
+        That is the whole argument. The consolidation itself changes nothing about how much bitcoin you own. It is pure overhead, and overhead should be bought at a discount. Buying it at 1 sat/vB instead of 20 is the custody equivalent of paying list price versus waiting for the sale — except the sale timing is not a mystery, because mempool conditions are public, and right now they are about as cheap as bitcoin has ever confirmed transactions.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The privacy dividend nobody prices in</h2>
+
+      <p>
+        Fee savings are the obvious benefit, but consolidation does something else that matters more over a holding period measured in years: it cleans up your on-chain fingerprint. A wallet with two hundred fragments leaks. Every future spend that pulls from a handful of tiny inputs links those inputs together, and by extension links everything they were ever connected to. Chain analysts build their business on exactly this kind of stitching.
+      </p>
+
+      <p>
+        A consolidated wallet does the opposite. One transaction merges everything once, at a moment you choose, and after that your spending transactions look boring: one input, one or two outputs, nothing to correlate. You are not hiding — bitcoin's ledger is public and pretending otherwise is dishonest — but you are making it harder for passive observers to build a profile of your holdings and habits out of years of small transactions. Do the merge in one cheap, deliberate transaction now, rather than leaking linkage a few inputs at a time every time you spend for the next five years.
+      </p>
+
+      <p>
+        One caution while you are at it: consolidate within the same wallet, into addresses you control. Never send everything to a fresh address from an exchange withdrawal or any service that links your identity to the receiving address, because that stamps the new, tidy UTXO with the one label you were trying to shed.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Set up multisig — and actually rehearse it</h2>
+
+      <p>
+        The second job on the list is multisig. If you hold a meaningful amount of bitcoin on a single seed, a 2-of-3 setup is the standard upgrade: two keys to spend, so one lost or stolen device does not mean disaster, and no single point of failure. The setup work is free. The migration of funds onto it is not, and that is where the fee window matters — moving a wallet's worth of coins onto a new multisig quorum is exactly the kind of large, input-heavy transaction you want to pay single-digit sats/vB for, not congestion prices.
+      </p>
+
+      <p>
+        But do not stop at setup, because an untested multisig is a rumor you tell yourself. Rehearse the recovery: sign a small test transaction, then practice the full restore path on clean hardware — seed words, configuration files, wallet descriptor — before you trust it with real money. Multisig failures are almost never cryptographic. They are lost coordination files, mismatched wallet software, a key that lives in a drawer nobody can find. A quiet fee period is also a calm one, which is the best possible environment for doing this carefully instead of under stress. When you are done, your backup plan will have actually been executed at least once, by you, rather than existing as a PDF.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Open the Lightning channels you keep postponing</h2>
+
+      <p>
+        The third job is Lightning. A channel open is an on-chain transaction, and a typical one weighs 150 to 200 vBytes. At 1 sat/vB that is under 200 sats — about $0.15. Open the same channel during a fee spike and you are paying several times that just for the privilege of starting. For anyone who wants to spend bitcoin day to day without touching their cold storage, Lightning is the tool, and the channel open is a one-time cost per channel. Cheap windows are when you build capacity.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The point of the floor</h2>
+
+      <p>
+        None of this requires a view on the market. The price could run from here or fall from here, and the argument does not change, because the work is not speculative — it is maintenance. Wallets accumulate clutter, keys age, untested backups stay untested. The only thing the fee floor changes is the price tag on fixing all of that in one pass.
+      </p>
+
+      <p>
+        Windows like this one show up a few times a year and never send an invitation. The mempool is quiet at 1 sat/vB minimum right now, at block ~972,000, and the three jobs above — consolidate, set up and rehearse multisig, open Lightning channels — are all cheaper today than they will be the next time the queue forms. Do the boring custody work now. It is the least glamorous thing you will do with bitcoin this year, and quite possibly the most valuable.
+      </p>
+    </section>
+
+    <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+      <div>
+        <h3 class="text-xl font-bold text-slate-900 mb-1">Want a custody review before you consolidate?</h3>
+        <p class="text-slate-600 text-sm">We help clients plan UTXO consolidation, multisig setup and recovery rehearsals — calmly, and at the right time in the fee cycle.</p>
+      </div>
+      <a href="/#contact" class="shrink-0 inline-block bg-slate-900 text-white font-semibold px-6 py-3 rounded-xl hover:bg-slate-700 transition-colors">Get in touch</a>
+    </div>
+  </article>
+</Layout>
