@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Buying Guide</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Hardware Wallet Supply-Chain Safety: A Practical Buying Guide After the Tampered-Ledger Story
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        A hardware wallet can have perfect firmware and a certified secure element and still ruin you—because the attack happened before the box reached your door. Here is how to buy, inspect, and initialize a signing device without betting your keys on someone else's logistics chain.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-10-23">October 23, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        The headline story this month—spy implants inside Ledger devices sold through a compromised reseller—was a distribution failure, not a cryptography failure. We are covering the incident itself separately. What is left once the shock fades is the boring question every buyer should have been asking all along: when this box arrived at my door, who could have touched it?
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Rule 1: Buy from the manufacturer or an authorized reseller</h2>
+
+      <p>
+        The safest supply chain is the shortest one. Order directly from Ledger, Trezor, or Coinkite's own store, or from a reseller listed on the manufacturer's official authorized-reseller page. Every extra hop—an Amazon third-party seller, an eBay listing, an airport kiosk—inserts an unaccountable party between the factory and your keys. Ledger's own buying guidance says exactly this: buy from Ledger or authorized resellers, and treat unauthorized marketplace sellers as a security risk, not just a warranty risk.
+      </p>
+
+      <p>
+        The October incident is the proof of concept. The confirmed losses traced to a single compromised reseller channel, and the response was swift: resellers across Southeast Asia and Hong Kong were told to suspend sales, and major retailers pulled devices from shelves while checks ran. One node in the distribution tree poisoned everything downstream. When you buy from the manufacturer, that node count is one.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Rule 2: Accept that "untouched packaging" proves nothing</h2>
+
+      <p>
+        This is the hardest rule to internalize: a pristine-looking box tells you almost nothing. The implants found in Ledger devices were built on professionally manufactured circuit boards, not hand-soldered hacks. A resealed shrink-wrap, a fresh-looking tamper bag, even an intact holographic seal—none are cryptographic guarantees. Skilled adversaries open and restore packaging for a living, and a device can look brand new while carrying extra silicon that watches the screen.
+      </p>
+
+      <p>
+        The classic version of this scam predates hardware implants: a pre-seeded wallet. The attacker generates a seed phrase, loads it onto a device or slips a "backup sheet" into the box, and waits for you to fund it. The package arrives immaculate, the instructions look official, and the moment your coins land they are gone. A hardware wallet that arrives with a recovery phrase, a scratch card with words on it, or a printed seed is not a bargain. It is bait.
+      </p>
+
+      <p>
+        Treat packaging checks as a first filter, not a verdict. If the bag is opened, the seal broken, or the contents include anything the manufacturer does not ship, stop and contact the vendor. Then verify the device itself.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Rule 3: Run the device's own attestation before generating a seed</h2>
+
+      <p>
+        All three major vendors build first-use verification into their products. Use all of it, every time, before a single satoshi is involved:
+      </p>
+
+      <p>
+        <strong>Ledger — Genuine Check.</strong> Connect the device through Ledger Wallet (formerly Ledger Live), open the My Ledger section, and run the genuine check. It uses a cryptographic challenge signed inside the secure element to confirm the chip is genuine and untampered, not a counterfeit. Know its limit, though: after this incident, Ledger acknowledged the check verifies the secure element itself and is not designed to detect additional hardware grafted onto the board if the original chip is untouched. On any purchase outside the authorized chain, physical inspection is the remaining option.
+      </p>
+
+      <p>
+        <strong>Trezor — firmware and secure-element checks.</strong> Every Trezor ships with no firmware installed, which is itself a defense: a tamperer who loaded malicious firmware will be exposed at first connection. Trezor Suite verifies firmware authenticity against official signed releases during setup, and on the Safe 3 and Safe 5 it runs a secure-element authenticity check on top. Check the holographic seal on the packaging, but lean on the cryptographic checks—they are the part a reseller cannot fake.
+      </p>
+
+      <p>
+        <strong>Coldcard — bag numbers and the GENUINE LED.</strong> Coinkite ties each device to its tamper-evident bag: the bag number is printed in three places and also recorded in the device's flash memory, so the device displays the number its factory bag carried. Confirm they all match, confirm the tear-off tab inside the bag matches the bag, and look for the VOID watermark where the seal was pulled. On boot, a genuine device lights the green GENUINE LED; a red CAUTION LED means the firmware signature check failed. For maximum entropy independence, the dice-roll seed path removes trust in the device's internal RNG entirely—useful after <a href="/insights/coldcard-mk3-seed-vulnerability-seedsigner-bitkey-alternatives" class="text-slate-900 font-semibold underline decoration-amber-500 underline-offset-2 hover:decoration-2">the July seed-generation vulnerability</a>.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Rule 4: Generate the seed yourself, on the device, after all checks pass</h2>
+
+      <p>
+        The initialization sequence matters as much as the purchase. Set up the device away from cameras and other people. Let the device generate the seed internally, or use a dice-roll path if your device offers one. Never import a seed that came from anywhere else—no sheet in the box, no "recovery service," no app on your phone. If a device asks you to enter a pre-existing phrase on first setup, that is not how these products work: it is tampered or counterfeit. If a phone call or email ever asks for your seed phrase, it is a scam; support staff at every major vendor will never ask.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Rule 5: Verify the firmware, not just the box</h2>
+
+      <p>
+        Attestation confirms the device at hand-in time; firmware is the ongoing attack surface. Where your vendor supports it, verify firmware signatures on your own machine and prefer devices with reproducible builds, where published source code can be independently compiled and compared bit-for-bit against the signed binary. This is one of the strongest arguments for open-source, verifiable signing devices, which <a href="/insights/diy-signing-device-revolution-is-just-beginning" class="text-slate-900 font-semibold underline decoration-amber-500 underline-offset-2 hover:decoration-2">we have argued are the direction the whole industry should move</a>. A vendor who publishes everything can be audited; a vendor who asks for trust is asking you to bet your net worth on their word.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Rule 6: No single device should be a single point of failure</h2>
+
+      <p>
+        Even a flawlessly authenticated, correctly initialized device can carry a bug nobody has found yet. The structural answer is to spread trust: a multisig quorum with keys generated on different devices from different vendors means no single compromised device, vendor, or supply chain can drain you alone. For large holdings, treat "which devices and how many" as an architecture decision, not a shopping decision.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The checklist</h2>
+
+      <p>Buy from the manufacturer or a listed authorized reseller, never from a marketplace seller of unknown provenance. Treat packaging inspection as a filter, not proof: broken seals, mismatched bag numbers, or an included "seed sheet" mean stop and contact the vendor. Attest before seeding — Ledger's genuine check, Trezor's firmware and secure-element checks, or Coldcard's bag-number and GENUINE LED verification. Reject any device that arrives with a seed phrase, or that asks you to import one on first use. Verify firmware signatures, prefer reproducible open-source builds, and architect for failure: multisig across vendors for anything serious.</p>
+
+      <p>
+        A hardware wallet is not a product you buy so much as a chain of custody you accept. Every link you remove or verify is a link an attacker cannot exploit. The people who lost funds this month did not choose bad cryptography; they trusted a channel they could not verify. Do not make the same trade.
+      </p>
+
+      <p>
+        If you are weighing device features and keyboard ergonomics as well as security, see <a href="/insights/why-your-next-hardware-wallet-should-have-a-keyboard" class="text-slate-900 font-semibold underline decoration-amber-500 underline-offset-2 hover:decoration-2">why we think a physical keyboard belongs on your next signing device</a>.
+      </p>
+    </section>
+  </article>
+</Layout>

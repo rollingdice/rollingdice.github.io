@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Security Advisory</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        The Ledger Reseller Attack: Why "Buy Direct, Verify Firmware" Is the First Lesson of Self-Custody
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        A criminal group hid LTE implants inside genuine Ledger devices and let a trusted reseller ship them. Roughly $93 million is gone. The devices passed every genuine check.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-10-23">October 23, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        The most expensive phrase in self-custody this month was twenty-four words long. In early October 2026, users across Southeast Asia watched their wallets drain within moments of setting up brand-new Ledger hardware wallets. The devices were real. The packaging was real. The reseller, CryptoBilis, was on Ledger's own authorized list. What was not real was the circuit board someone had hidden behind the screen.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What happened</h2>
+
+      <p>
+        On October 9, 2026, reports of drained wallets started arriving from Southeast Asia, and Ledger opened what it calls its largest investigation to date, asking CryptoBilis — a Malaysia-based reseller listed as official across Indonesia, Malaysia, the Philippines, Singapore, Thailand, Vietnam, and Hong Kong — to halt sales and shipments immediately. By October 10, Ledger confirmed that at least one affected device contained an unauthorized hardware implant. Days later, Ledger's internal security team, the Donjon, published technical details that confirmed the earlier independent analysis of Mark Karpelès and Tibane Labs.
+      </p>
+
+      <p>
+        The picture that emerged is one of the most patient attacks the industry has seen. A highly organized criminal group bought genuine Ledger devices, opened them, fitted custom-built implants designed to capture the recovery phrase during setup, resealed the boxes, and pushed the devices back into the supply chain through resellers. Ledger says the group spent millions building its own logistics, seed-collection servers, and draining and laundering infrastructure — and then struck in a single coordinated operation. On-chain investigator Specter has traced more than $86 million in losses across more than 300 wallets, with Bitquery estimating the total closer to $93 million across 315 wallets. Ledger has not published a final figure of its own.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">How the implant worked</h2>
+
+      <p>
+        The implant never touched the Secure Element, the tamper-resistant chip that stores your keys. It did not modify the operating system, did not forge transactions, did not alter a single signature. Instead, it sat behind the display and tapped into the SPI bus feeding the Nano X screen, pairing a microcontroller with a shielded LTE module, a pre-provisioned eSIM, and its own antenna. When the device displayed the 24-word recovery phrase during setup — the one moment every new owner is told to trust completely — the implant read the words straight off the bus and texted them to the attackers over cellular. No Wi-Fi, no companion app, no internet connection on the victim's side required.
+      </p>
+
+      <p>
+        This is why every compromised device passed Ledger's Genuine Check. The integrity tool verifies the chip and firmware it was designed to inspect, and those were untouched. Nothing in the software was built to ask whether an extra computer had been soldered to the display wiring. Component markings were reportedly scraped off to hinder forensics.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Ledger's response</h2>
+
+      <p>
+        Ledger's statement drew a sharp line: "There was no flaw in Ledger's chip, operating system or servers. This was an attack on the distribution channel after the devices left our control." The company suspended sales through authorized resellers and distributors in Southeast Asia and Hong Kong, sent employees to other markets including Europe to screen supply chains — reporting those devices clean — and is working with law enforcement to follow the funds. CEO Pascal Gauthier was blunt: "Physical supply chain tampering is a risk for the whole industry."
+      </p>
+
+      <p>
+        The market reacted faster than the statements. On October 13, MediaMarkt pulled Ledger wallets from its stores and online shop across Europe after a customer found hidden cellular modules in two separate devices bought at two different stores.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Are you affected?</h2>
+
+      <p>
+        If you bought a device through CryptoBilis in the last 90 days and have not initialized it, do not. If you already generated a seed phrase on one of those units, treat that phrase as burned — even if the device now sits in a drawer, the words were transmitted the moment they appeared on screen. The only fix is a new device with a freshly generated seed and a staged migration: verify the new backup first, send a small test transaction, then move the rest. Reusing the original phrase on new hardware changes nothing, because the keys themselves are already in the attacker's database.
+      </p>
+
+      <p>
+        One more warning from Ledger: scammers are circling this story, impersonating support and asking for recovery phrases. Ledger will never call, message, or ask for your 24 words under any circumstance. Neither will anyone legitimate, ever.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The first lesson of self-custody</h2>
+
+      <p>
+        Self-custody advice usually starts with the seed: write it down, never photograph it, never type it into a website. All true. But the Ledger reseller attack shows there is a step before the first step, and it is the supply chain. Your keys are only as private as the path your device traveled before it reached your desk. A box that has been opened, modified, and resealed looks identical to a box that has not, and no genuine-check app can tell you which one you are holding.
+      </p>
+
+      <p>
+        So the rule is simple. Buy direct from the manufacturer, where the chain of custody is shortest and every intermediary is one you chose. If you must use a reseller, make it one you can verify independently, not one you found through a marketplace listing at a suspicious discount. Treat any device as part of your threat model from the factory floor onward — the same discipline we urged after the Coldcard seed-generation exploit, where the fix was verifying firmware checksums and signatures straight from the vendor. Verification has to happen on your terms, from a source you control, or it has not happened.
+      </p>
+
+      <p>
+        There is a deeper point too. The implant could not have existed in a device you built yourself, which is why we keep watch on <a href="/insights/diy-signing-device-revolution-is-just-beginning" class="text-amber-600 hover:text-amber-700 underline">the DIY signing device movement</a> — open hardware you assemble from parts you source collapses the trust chain to something you can actually inspect. And design choices matter: devices built for full air-gap operation, like the <a href="/insights/why-your-next-hardware-wallet-should-have-a-keyboard" class="text-amber-600 hover:text-amber-700 underline">Coldcard's keyboard-first approach</a>, reduce the number of pathways a tamperer can exploit.
+      </p>
+
+      <p>
+        $93 million is a brutal tuition payment for a lesson the industry keeps relearning: the cheapest attack is not the one that breaks the cryptography. It is the one that waits, patiently, in the last link of the supply chain. Buy direct. Verify everything you can. And treat the journey a device took before it reached you as part of your security model — because the attackers already do.
+      </p>
+
+      <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Audit Your Device Supply Chain</h4>
+          <p class="text-sm text-slate-600">We review where your signing devices came from, how your seeds were generated, and whether your setup holds up against supply-chain attacks like this one.</p>
+        </div>
+        <a href="https://cal.com/banitama/15min" class="px-6 py-3 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition-colors uppercase tracking-wider text-center shrink-0">
+          Book a Review
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs text-slate-400 leading-relaxed">
+        Sources: <a href="https://www.ledger.com/blog-response-hardware-implant-attack" class="text-slate-500 underline hover:text-slate-700">Ledger, official response to the hardware implant attack</a>; <a href="https://www.bleepingcomputer.com/news/security/ledger-asks-sellers-across-asia-to-halt-sales-after-supply-chain-attack/" class="text-slate-500 underline hover:text-slate-700">BleepingComputer, on the Donjon implant analysis</a>; <a href="https://bitcoinmagazine.com/news/ledger-says-crime-group-spent-millions" class="text-slate-500 underline hover:text-slate-700">Bitcoin Magazine, on Ledger's investigation</a>; <a href="https://coinmarketcap.com/academy/article/ledger-implant-attack-response-resellers" class="text-slate-500 underline hover:text-slate-700">CoinMarketCap Academy, incident summary</a>. Loss figures are third-party on-chain estimates (Specter, Bitquery) and remain preliminary. Related reading: <a href="/insights/coldcard-exploit-client-advisory" class="text-slate-500 underline hover:text-slate-700">The Coldcard Exploit: What Self-Custody Clients Must Do Now</a>. This article is for education only and is not trading or legal advice.
+      </p>
+    </section>
+  </article>
+</Layout>

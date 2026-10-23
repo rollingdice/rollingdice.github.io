@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Bitcoin Security</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        6.4 Million Bitcoin in the Quantum Crosshairs. What Self-Custody Actually Fixes
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        Nine crypto companies just formed a Quantum Alliance around one number: roughly 6 million bitcoin sitting in addresses with permanently exposed public keys. The fix is not a hardware wallet. It is address hygiene. Here is the difference.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-10-23">October 23, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        The number traveled fast. On October 16, 2026, CoinDesk reported that a newly formed Quantum Alliance had counted 6.4 million bitcoin as vulnerable to a future quantum computer. The Alliance's own count, as picked up by Decrypt and others, is more precisely 6.04 million bitcoin, about 30.2 percent of the supply, sitting in addresses whose public keys are permanently exposed on-chain. Either way, the shape of the problem is the same. Nearly a third of all bitcoin is in outputs where a sufficiently powerful quantum computer running Shor's algorithm could, in principle, walk from the public key back to the private key.
+      </p>
+
+      <p>
+        Two clarifications before anything else. First, no existing machine can do this. The Alliance itself is explicit that these coins cannot be stolen today. Second, the 6.04 million includes the roughly 1.1 million bitcoin attributed to Satoshi Nakamoto, in the oldest pay-to-public-key outputs, where the public key was committed directly in the output from day one.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What the Quantum Alliance is</h2>
+
+      <p>
+        The Quantum Alliance launched on October 15, 2026, put together by nine crypto companies: Quantus, Postquant Labs, Charles Hoskinson's Midnight Foundation, Keystone, Abelian, the security firm Hacken, and, per TFTC's reporting, American Fortress, Intmax and The Vault. Its stated job is to define and verify what "post-quantum ready" actually means for blockchain systems, and to publish common security tests plus guidance for migrating existing networks to quantum-resistant cryptography.
+      </p>
+
+      <p>
+        Two things are worth noticing. It is not a Bitcoin governance body. Nothing it publishes changes Bitcoin's consensus rules, and the fights over what to do with exposed coins, freeze them, move them, put them in a trust, are still running through the BIP process I covered in <a href="/insights/quantum-bitcoin-post-quantum-upgrade-race" class="text-slate-700 underline hover:text-slate-900">the post-quantum upgrade race piece</a>. And its own contributors cannot agree on the timeline. A model run by two of them names March 2028 as the earliest plausible window for a cryptographically relevant quantum computer. Other credible estimates run a decade later. The Alliance exists precisely because nobody knows the date and waiting for one is not a plan.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What Google Willow actually changed</h2>
+
+      <p>
+        Every time a quantum headline lands, someone asks whether Google's Willow chip broke Bitcoin. It did not, and it was never close. Willow, announced in December 2024, is a 105-qubit processor. Breaking Bitcoin's elliptic curve signatures requires on the order of millions of noisy physical qubits. Willow is three orders of magnitude short, and its benchmark results have nothing to do with factoring or discrete logarithms.
+      </p>
+
+      <p>
+        What Willow actually changed is quieter and more important. Its real milestone was error correction: for the first time, a chip demonstrated that adding more qubits made the logical error rate go down, not up. That below-threshold result is the load-bearing assumption behind every roadmap to a fault-tolerant machine. Since then, the trend has been one-directional. Google Quantum AI's May 2025 analysis cut the estimated resources to break RSA-2048 from roughly 20 million qubits to under a million, and reporting around the Alliance launch cites work putting the bitcoin-scale requirement under 500,000. None of that came from better hardware. It came from better algorithms and better error correction, the two things Willow accelerated.
+      </p>
+
+      <p>
+        So the honest read is this. Willow did not move the threat closer in calendar time, but it removed one of the reasons to doubt the threat exists. Every successive improvement shrinks the machine required. The target got cheaper to hit even though the arrow has not been fired.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What self-custody fixes, and what it does not</h2>
+
+      <p>
+        Here is the part that matters to anyone holding their own keys, and where a dangerous half-truth circulates. Self-custody does not make your bitcoin quantum-safe. It never claimed to.
+      </p>
+
+      <p>
+        The quantum threat is a property of the cryptography and the ledger, not of the custody model. If your coins sit in a pay-to-public-key output, in a reused address whose public key went on-chain the first time you spent from it, or in a Taproot output, which exposes its public key on receive, then it does not matter whether the keys live in your fireproof safe, on a Ledger, or in Coinbase's cold storage. The public key is on the public ledger, and exposure is exposure. A quantum attacker does not care whose hardware stores the private key; Shor's algorithm needs only the public one. Self-custody solves the counterparty problem, the seizure problem, the rehypothecation problem. It does nothing about key exposure.
+      </p>
+
+      <p>
+        What self-custody does fix, and this is not nothing, is agency. The holder of their own keys can restructure their holdings the day better tooling arrives. An exchange customer can only wait for the custodian to migrate, and the 6.04 million figure does not break down by who is waiting on whom. When a quantum-safe output type ships, BIP-360's P2MR addresses, for instance, self-custody is the difference between moving in an afternoon and filing a support ticket.
+      </p>
+
+      <p>
+        The actual lever is address hygiene, and it works because of one asymmetry: a quantum computer can invert elliptic curve signatures, but it cannot efficiently invert hash functions. Coins in addresses that have never spent keep their public keys hidden behind a hash, so a quantum attacker has no target to grind on. Every spend from an address burns that protection permanently.
+      </p>
+
+      <p>
+        Which translates into three concrete habits. Never reuse an address; a modern wallet generating a fresh address per receipt already does this, so the failure is user behavior, not software. Keep long-hold cold storage in plain SegWit, the bc1q addresses, which hide the public key until spend, rather than Taproot's bc1p, which exposes it on receive; for a coin you will not touch for a decade, that difference is your entire at-rest exposure. And treat any coins already sitting in legacy P2PK outputs or heavily reused addresses as your migration shortlist, because those are the stationary targets the first wave of any quantum attacker would go after. I walked through the derivation-tree logic behind all of this, including why your seed phrase survives Q-Day, in <a href="/insights/bitcoin-quantum-recovery-tool-seed-phrase" class="text-slate-700 underline hover:text-slate-900">the quantum recovery tool piece</a>.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The unglamorous conclusion</h2>
+
+      <p>
+        The Quantum Alliance is industry coordination arriving before consensus coordination, which is the normal order of things. Willow did not break anything but did make the roadmap harder to dismiss. And the 6.04 million, or 6.4 million, depending on which headline you read, is not a number you are helpless in front of. For most self-custody holders, the quantum exposure of their own stack is close to zero already, provided the addresses are fresh and the long-hold coins are not sitting in exposed output types.
+      </p>
+
+      <p>
+        Nobody can give you a Q-Day date. But you can check, today, whether your coins are in the third of the supply an attacker would be able to see. That check costs nothing and it is the whole ballgame.
+      </p>
+
+      <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Audit Your Custody Posture</h4>
+          <p class="text-sm text-slate-600">If you are unsure whether your coins sit in exposed output types, a custody review can map your quantum exposure before the migration window matters.</p>
+        </div>
+        <a href="https://cal.com/banitama/15min" class="px-6 py-3 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition-colors uppercase tracking-wider text-center shrink-0">
+          Book Audit
+        </a>
+      </div>
+
+      <p class="text-sm text-slate-500 mt-8 leading-relaxed">
+        <strong>Sources:</strong> <a href="https://www.coindesk.com/tech/2026/10/16/experts-agree-quantum-computers-could-put-satoshi-s-bitcoin-at-risk-but-not-on-what-s-next" class="text-slate-700 underline hover:text-slate-900">CoinDesk: Quantum Alliance forms amid warnings of vulnerable bitcoin</a> · <a href="https://decrypt.co/381236/crypto-firms-launch-quantum-alliance-as-6-million-bitcoin-sit-exposed" class="text-slate-700 underline hover:text-slate-900">Decrypt: Crypto Firms Launch Quantum Alliance</a> · <a href="https://blog.google/technology/research/google-willow-quantum-chip/" class="text-slate-700 underline hover:text-slate-900">Google: Willow quantum chip</a> · Related: <a href="/insights/quantum-bitcoin-post-quantum-upgrade-race" class="text-slate-700 underline hover:text-slate-900">The Post-Quantum Upgrade Race Is Real</a> · <a href="/insights/bitcoin-quantum-recovery-tool-seed-phrase" class="text-slate-700 underline hover:text-slate-900">Why Your Seed Phrase Survives Q-Day</a>
+      </p>
+    </section>
+  </article>
+</Layout>
