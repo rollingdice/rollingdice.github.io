@@ -1,0 +1,139 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Casa Leaked No Keys. Phishing Is Now the Number One Attack on Self-Custody | banitama.my.id">
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Bitcoin Security</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Casa Leaked No Keys. Phishing Is Now the Number One Attack on Self-Custody
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        Casa told customers on December 21 that an intruder had reached its subscription records eight days earlier. No key material left. The attack that follows needs none of it.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-12-31">December 31, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        On December 21, Casa's co-founder and CEO Nick Neuman published a notice on the company blog. An unauthorized third party had reached customer information inside Casa's subscription management system on December 13. For a subset of subscriptions, the intruder took the email address, the subscription tier, the date the account was created, and the date the subscription expires. Some records also carried a name the customer had typed into an optional field Casa retired years ago.
+      </p>
+
+      <p>
+        That is the whole list. No balances, no keys, no transaction history. No legal names, no physical or billing addresses, no phone numbers, no government ID documents. Casa has not said how many customers were in the subset, which software runs the system, or how the intruder got in. It did not explain why the notice arrived eight days after the intrusion, and the update it published on December 22 added none of that. As of this week, nobody has publicly tied a single lost satoshi to the leak.
+      </p>
+
+      <p>
+        All of it is true, and all of it is beside the point. A stranger now holds a list of people who pay 250 to 7,500 dollars a year to keep bitcoin safe, sorted by plan, stamped with the month each one signed up and the month each one renews. It is not a key. It is a target list, and the company that lost it says as much in the same post. "This is the most frequent attack that we see on clients of Casa and other bitcoin services." Nothing in the vault was touched. The phone call that follows from a leak like this one took more bitcoin from individuals this year than any broken contract did.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What actually leaked</h2>
+
+      <p>
+        Start with the field that sounds harmless. Subscription tier. Casa sells three plans, Standard at 250 dollars a year, Premium at 2,100 and Private Client at 7,500. The company's own guidance suggests that anyone holding more than 75,000 dollars of bitcoin should look at the two higher tiers, and it sets no balance minimum or maximum on any of them. So the tier is not a balance, and anyone who tells you a leaked tier maps to a wallet size is guessing.
+      </p>
+
+      <p>
+        It is still a filter. Take ten thousand addresses from a breach and throw away everyone who has never paid a company to hold their keys, and what is left is a short list of people worth a phone call. The same record carries the account creation date and the expiry date, which means the script can arrive pre-loaded with two facts the mark can check for himself. Casa advises customers to treat anything urgent and unexpected as hostile. An "advisor" who opens with your plan tier and your renewal month is a hard thing to treat as hostile in the moment, and that is the real payload of this breach, not the address but the two extra fields that make a stranger sound like an insider.
+      </p>
+
+      <p>
+        It also landed in the middle of a run of disclosures with the same shape. Trezor's shipping partner Skladon went from about 27,000 orders in November to 114,133 customers in mid December, most of them old orders from 2021 that had never been anonymized. Bitkey's shipment tracking vendor AfterShip handed over 8,708 email addresses, 1,108 shipping records and at most 338 phone numbers. Ledger's reviews vendor Yotpo held customer names, emails and order data. All three of those failures happened at vendors. Casa's is the only one of the four where the system that failed belonged to the company itself, and it is the one with the fewest answers published. I do not like that combination.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The call Casa says is coming</h2>
+
+      <p>
+        Casa's notice does not stop at the disclosure. Neuman walks through the sequence his company sees most often, and he is clear that it is not Casa-specific.
+      </p>
+
+      <p>
+        It starts with a phone number from a different breach. Casa does not collect phone numbers, so the attacker got this one somewhere else and only needed the Casa record to know whom to call. He floods the inbox with spam from companies you recognize until the mailbox looks like it is under attack. Then the phone rings, the caller says he is from Google or Apple, and he offers to help you secure your email before it is too late. What he actually wants is the reset. The easiest way to break the chain, Neuman writes, is to not answer calls from unknown numbers.
+      </p>
+
+      <p>
+        Once the attacker is inside the mailbox, the Casa record starts earning. He searches for financial providers, finds Casa, and sends a message that looks like it came from a Casa advisor. It often goes out from the victim's own account, so the spam filter has no reason to be suspicious. The phone rings again, this time with Casa on the caller ID. Your account is at risk. The advisor will help you secure it. And while the call runs, he deletes Casa's real warning emails out of the inbox, so the second line of defense never arrives either. The ask at the end is the seed phrase, or a transfer to an address the advisor promises is safe. Casa says it has seen this work more than once.
+      </p>
+
+      <p>
+        There is serious money behind the method. On January 10, an anonymous holder lost 1,459 bitcoin and 2.05 million litecoin, roughly 282 million dollars, to a caller posing as Trezor wallet support who talked him into giving up his recovery phrase. ZachXBT and ZeroShadow reconstructed the theft. Hacken put phishing and social engineering at 306 million dollars of the 482.6 million lost in the first three months of 2026, which is 63 percent of the damage, while smart contract exploits came to 86.2 million. CertiK counted 63 phishing incidents in the first half of 2026 against 132 in the same stretch a year earlier, with losses down only 10.8 percent, and four targeted cases making up 85 percent of the total. Chainalysis puts personal wallet compromises this year at just over 1.3 billion dollars across nearly 105,000 victim clusters, up almost 9 percent.
+      </p>
+
+      <p>
+        Read those numbers together and the trend is not ambiguous. Fewer attempts, larger ones, aimed at a person rather than at code. Service hacks dominate the headline totals, so here is the narrower claim the data does support. Among attacks that hit individuals, phishing is the top line. Hardware wallets do not leak a seed phrase. The attacker seems to agree, because he is no longer attacking the device. He is calling the person holding it.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Three rules and a six-digit code</h2>
+
+      <p>
+        Casa's rules are as short as rules get. Casa will never call you. Casa will never ask for your seed phrase or your passwords. Casa will never ask you to send bitcoin to a new address. Any message, call or chat that does one of those is the attack, including the ones that quote your real plan tier and your real signup month. Those details stopped being proof of anything the moment they appeared in an incident report.
+      </p>
+
+      <p>
+        The company has also shipped two things worth knowing if you are a customer. The first is verification codes. On a call you booked yourself, the advisor reads out a six-digit code that you type into the Casa app under Settings and Verification Codes, in the advisor code field. The app answers "Advisor code verified," and only then do you read out your own code for him to check. The codes rotate every five minutes, and three wrong entries end the call. The order matters, because the advisor proves himself first and the number you type is one he cannot have read off your screen.
+      </p>
+
+      <p>
+        The second is Phone Call Detection, which I did not expect to like as much as I do. When the Casa app notices an active phone call, it pauses the send flow and will not continue until you either enter a code from the advisor or hang up. A real advisor always has a code. Anyone who cannot produce one is not an advisor, and the feature makes that failure state something you have to walk into on purpose. It is a wallet that assumes you are being hurried by somebody, and it defeats him by being slower than he is. I would like to see that pattern everywhere else. It fixes a human problem, not a cryptographic one, and those are the fixes self-custody keeps skipping.
+      </p>
+
+      <p>
+        One warning about the code. Pressure is the whole method, so the pressure will move. The advisor will tell you the codes are new, the system is down, the app is compromised, just this once, no time. Every one of those sentences is the tell. If someone talks you out of the verification code, you are not talking to Casa.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">If you are on the list</h2>
+
+      <p>
+        Assume you are on the list even if you have never paid Casa a cent. If you have bought a hardware wallet or signed up for a bitcoin service with a real email address in the last few years, your address is in one of these databases. There is Trezor, there is Bitkey, there is Ledger, and before them there was the Brevo email compromise in September, which reached 138 customer accounts including ones used by BitBox and CoinTracking and sent about 2,500 of Trezor's newsletter readers to a fraudulent link. The list of companies that have lost your address is longer than you think.
+      </p>
+
+      <p>
+        So fix the mailbox first. It is the credential that resets every other credential, and in this attack the thief never needs your password, he only needs to read. Give it a password you use nowhere else, give it a second factor that is not a text message, and check the address for other appearances. Casa says its support team will check an address for you and change the email on a Casa account through a ticket in the app, after confirming the account really belongs to you. Changing the address does not erase the old one. It moves the target.
+      </p>
+
+      <p>
+        The seed phrase rule does not bend. No advisor needs it, no support agent needs it, no verification flow needs it, and no employee of a company you trust has ever needed it. If a caller opens by showing you how much he already knows, remember that the one thing he came for is the set of words you promised never to say out loud. And if a message turns up about your vault, close it and open the app yourself. The only contact channel you can trust is one you started.
+      </p>
+
+      <p>
+        For EU readers there is a quieter second matter. A breach like this sits under data protection law as well as under security, and a request to Casa for what the incident exposed about you is a cheap way to build a paper trail. Send it. It will not stop a phone call.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What the vault proved</h2>
+
+      <p>
+        None of this means Casa failed at the thing it sells. A Casa vault needs more than one signature, and the recovery key the company keeps cannot move funds on its own. That is the design, and the design held. Multisig is built to survive a stolen key and a compromised vendor, and this month it survived both without a scratch. What it cannot survive is you deciding on a bad afternoon to send the coins to an address a helpful stranger read out over the phone. No signature scheme fixes that. That is why the phishing call leads every list of losses that hit individuals, and why it is the one attack whose cost lands entirely on your habits instead of on your vendor.
+      </p>
+
+      <p>
+        Supply-chain attacks get the headlines because they are dramatic, and we wrote about them at length after the <a href="/insights/ledger-reseller-attack" class="text-amber-600 hover:text-amber-700 underline">Ledger reseller implant</a> and in our <a href="/insights/hardware-wallet-supply-chain-safety" class="text-amber-600 hover:text-amber-700 underline">hardware wallet buying guide</a>. But this year the quieter number is the one worth sitting with. A data breach at a bitcoin company is now a normal event, and the leak that matters is never the one that takes a key. It is the one that takes the four fields which let a stranger sound like someone who already knows you.
+      </p>
+
+      <p>
+        Casa's notice ends with an apology. The part worth keeping is the three sentences about what the company will never do, because they are not Casa's rules, they are the rules. You can teach yourself to hang up. It is cheaper than everything else in this article.
+      </p>
+
+      <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Audit Your Social Engineering Defenses</h4>
+          <p class="text-sm text-slate-600">We walk through what an attacker already knows about you, what your email account would give away, and which verification habits your setup actually enforces.</p>
+        </div>
+        <a href="https://cal.com/banitama/15min" class="px-6 py-3 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition-colors uppercase tracking-wider text-center shrink-0">
+          Book a Review
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs text-slate-400 leading-relaxed">
+        Sources: <a href="https://blog.casa.io/december-2026-data-incident" class="text-slate-500 underline hover:text-slate-700">Casa, Details of data breach affecting a subset of Casa customer emails</a>; <a href="https://support.casa.io/knowledge/phone-call-detection" class="text-slate-500 underline hover:text-slate-700">Casa support, Phone Call Detection</a>; <a href="https://support.casa.io/knowledge/how-to-detect-a-scammer" class="text-slate-500 underline hover:text-slate-700">Casa support, what Casa will and will not do</a>; <a href="https://blog.casa.io/12-days-of-casa" class="text-slate-500 underline hover:text-slate-700">Casa, on how verification codes work</a>; <a href="https://unchainedcrypto.com/casa-says-an-intruder-accessed-some-customers-emails-and-subscription-details" class="text-slate-500 underline hover:text-slate-700">Unchained, on the breach and the vendor-breach pattern</a>; <a href="https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach" class="text-slate-500 underline hover:text-slate-700">Cointelegraph</a>; <a href="https://crypto.news/casa-bitcoin-customer-data-breach" class="text-slate-500 underline hover:text-slate-700">crypto.news, on plan pricing and the recovery key</a>; <a href="https://unchainedcrypto.com/trezor-says-skladon-exposed-114133-more-customers-most-from-orders-it-hadnt-anonymized/" class="text-slate-500 underline hover:text-slate-700">Unchained, on the Trezor and Skladon disclosure</a>; <a href="https://bitkey.world/blog/aftership-update" class="text-slate-500 underline hover:text-slate-700">Bitkey, AfterShip security update</a>; <a href="https://unchainedcrypto.com/ledger-says-yotpo-breach-reached-some-customer-order-records/" class="text-slate-500 underline hover:text-slate-700">Unchained, on the Ledger and Yotpo breach</a>; <a href="https://blog.upay.com/wp-content/uploads/2026/05/UPay-Q1-2026-Crypto-Hack-Trend-Report.pdf" class="text-slate-500 underline hover:text-slate-700">UPay Q1 2026 report, citing Hacken and ZachXBT on the January 10 theft</a>; <a href="https://guardian.security/blog/crypto-phishing-statistics/" class="text-slate-500 underline hover:text-slate-700">Guardian Security, phishing statistics with CertiK and Chainalysis figures</a>. Casa has not published an affected-customer count or the cause of the access. Loss figures are third-party estimates. Related reading: <a href="/insights/coldcard-exploit-client-advisory" class="text-slate-500 underline hover:text-slate-700">The Coldcard Exploit</a>. This article is for education only and is not trading or legal advice.
+      </p>
+    </section>
+  </article>
+</Layout>
