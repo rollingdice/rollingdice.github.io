@@ -1,0 +1,135 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Bitcoin Security</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Ledger Taproot Flaw: Your Seed Phrase Is Fine, Your bc1p Key Is Not
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        Ledger's Bitcoin app signed Taproot transactions with a nonce that always leaked six bits of itself. If you ever spent from a bc1p account on an app older than 2.6.0, the signatures that expose that key are already public. Update first, then move the coins.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-12-31">December 31, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        On the night of December 10, Robert Clarke posted a warning about Ledger devices and Taproot addresses. Clarke co-founded Satflow, and he had spent the previous days helping holders whose bc1p addresses had been emptied. In every case only the Taproot address was drained. Balances on the other addresses from the same seed phrase were still sitting there. Ledger confirmed the problem the next morning and published a root cause analysis on December 15. If you sent bitcoin from a Taproot account using a Ledger Bitcoin app older than 2.6.0, your account is exposed. Your seed phrase is not. Those are two different things, and the difference is the rest of this article.
+      </p>
+
+      <p>
+        I will start with the mechanism, because the mechanism is why the advice that follows is so specific. Every Bitcoin signature carries a nonce, a one-time secret number that masks the private key. If the nonce is genuinely random, the signature reveals nothing about the key behind it. If the nonce is biased in any way, each signature leaks a small amount of information about the key, and enough signatures from the same key turn those leaks into a system of equations that can be solved. The technique is a lattice attack. It needs no malware, no phishing link and no physical access to your device. It needs your transaction history, which anyone can read.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What Ledger actually got wrong</h2>
+
+      <p>
+        Ledger's report describes something almost embarrassingly mundane. Ledger OS hands random numbers to device apps through a function called cx_bn_rng(). For a 256-bit curve it wanted 40 random bytes, 32 for the number itself and 8 extra to make the reduction into range statistically clean. But the big number library allocates memory in 32-byte words, so 40 bytes were rounded up to a 64-byte number. The function filled the top 40 bytes with randomness and left the bottom 24 at zero, because freshly allocated memory starts at zero. The reduction into the 1 to n-1 range then ran on the whole 64-byte value, which is really the random part multiplied by 2^192.
+      </p>
+
+      <p>
+        Reducing a multiple of 64 modulo n-1, where n-1 is even and divisible by 64 for secp256k1, still gives a multiple of 64. The function adds 1 at the end, as it is supposed to. The result always ends in six bits equal to 000001, on every call and every signature.
+      </p>
+
+      <p>
+        In most of the system those six sticky bits cancel out, because the number is only masking an internal calculation. The exception is an app that takes the output of cx_bn_rng() and uses it directly as a Schnorr signature nonce. That is what the apps in Ledger's report did. Bitcoin Taproot, Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar. On Bitcoin the affected versions are 2.5.1 and earlier on every Ledger except the original Nano S, and 2.2.9 on the Nano S. The hardware true random number generator was never the problem. The seed derivation was never the problem. Taproot and Bitcoin were never the problem.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Why six leaked bits are enough</h2>
+
+      <p>
+        Six bits out of 256 does not sound like a leak. It is. Divide 256 by six and you get roughly 43 signatures as the theoretical floor before an attacker has enough to set up the equations with room to solve them. Galaxy Research screened for addresses that had signed 55 or more inputs and found that the ones it later identified as drained had signed 61 or more. Ledger publishes no threshold, and I think that is the right call. Their advisory triggers on the fact that you sent, not on the number of times you sent. Taproot signs once per input rather than once per payment, so one transaction spending ten deposits received at the same bc1p address publishes ten signatures from the same key.
+      </p>
+
+      <p>
+        That is why address reuse turned a marginal bias into a recoverable key. A holder who generated a fresh address for every deposit might have one or two signatures on the record. An Ordinals trader who ran everything through a single Taproot address could accumulate hundreds without ever thinking about it. Clarke said the same thing about Ordinals wallets, which tend to use one Taproot address for everything, so every sale and every transfer is another signature from the same key.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The fix shipped in November, before anyone knew there was a bug</h2>
+
+      <p>
+        Ledger already had the code that closes this, which went out on November 12 in Bitcoin app 2.6.0, three weeks before anyone noticed the flaw. The change is public. Pull request 574 in the LedgerHQ repository, titled Improve BIP-340 conformance, merged on October 19. It moved Taproot signing to a synthetic nonce derived from the message and auxiliary randomness instead of relying only on the device's true random number generator, and it added a verification step after each signature is computed. The author noted that the extra check costs about 170 milliseconds per signature on a Nano S Plus. The 2.6.0 changelog talks about BIP-322 message signing, MuSig2 session changes and a locktime fix, and says nothing at all about nonces or Taproot. Ledger says the release was general hardening and not a response to this flaw. I believe them, and I would add the less comfortable corollary that a vendor changelog is not a security document.
+      </p>
+
+      <p>
+        The response was fast once the alarm was out. Clarke wrote to Ledger's bug bounty at 8pm CET on December 10 and posted publicly at 11:32pm. Ledger's first advisory went out at 10:40am the next morning, the root cause was found and fixed by 1:47pm, the other seven affected apps were identified at 4:54pm, and new Ledger OS versions with updated apps shipped at 5:55pm. Finding and fixing a root cause inside one day earns credit. The three weeks between shipping 2.6.0 and telling holders that older signatures were dangerous is the part that will not sit well with anyone whose coins moved, and Ledger's answer is that it did not know.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Who is affected and who is not</h2>
+
+      <p>
+        The scope in Ledger's advisory is narrow and I would trust it. You are in scope if you have a Taproot account, the ones with addresses beginning bc1p, and you sent bitcoin from it using a Bitcoin app older than 2.6.0. You are out of scope if you hold Native SegWit with addresses beginning bc1q, nested SegWit with addresses beginning 3, or legacy with addresses beginning 1, or if your Taproot account has only ever received bitcoin. That last exclusion is worth understanding rather than memorising. An address that received coins and never spent them never produced a signature, so there is nothing public for anyone to do arithmetic on. It also does not matter which wallet software drove the device. Ledger Wallet, Sparrow, Xverse, the flaw was in the device firmware and the app sitting on top of it, so the same rules apply however you sign.
+      </p>
+
+      <p>
+        Your 24-word seed phrase is not at risk, and the reason explains why only the Taproot address was drained. Accounts are derived from the seed through hardening steps that only run one way. An attacker who recovers one account key can spend that account. They cannot walk backwards to the seed and they cannot walk sideways into your other accounts. That is exactly what Clarke saw. Only the Taproot address was taken, and balances on other addresses from the same seed phrase stayed untouched. Ledger still recommends moving to a fresh seed generated on the updated device. With a large balance on an old seed I would take that recommendation anyway, but it is caution rather than necessity.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Update first, move second</h2>
+
+      <p>
+        People get the order of operations wrong, and the order is the point of this whole section. Update first, move second. A spend signed by the old app is one more signature from the same biased nonce, so migrating with version 2.5.1 publishes another leak while you are trying to escape the leak. Install Ledger OS and the Bitcoin app in My Ledger first. That means Bitcoin app 2.6.0 on the Nano S Plus, Nano X, Nano Gen5, Flex and Stax, or 2.2.10 on the Nano S, which needs Ledger OS 2.1.0. Read the version number on the device instead of assuming.
+      </p>
+
+      <p>
+        Then move. A fresh address inside the same Taproot account is not enough, because every address in that account comes from the same account key. Ledger's minimum is a different Bitcoin account or a bc1q address, which use different keys. Their recommendation, and mine, is a brand new 24-word seed generated on the device running the updated app. Back the new seed up properly before you fund it, verify the destination address on the device screen, and use send max so the whole balance leaves in one transaction. Once it confirms, stop using the old account. Rename or delete it in Ledger Wallet so you cannot pick it by mistake later, and hand your new address to anyone who pays you regularly. If you already moved everything to a new account or a new seed after December 11, you are done and you do not need to do this again.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The Ordinals trap</h2>
+
+      <p>
+        If the Taproot account ever held Ordinals, inscriptions or Runes, there is a trap here that has already cost people money. Do not send the bitcoin out with Ledger Wallet. The inscription sits on the UTXO, and an ordinary spend treats that UTXO as plain bitcoin, which can lose the inscription for good. Move the inscriptions first to the new seed with an Ordinals-aware wallet such as Xverse, then move the remaining bitcoin. Clarke's figures on this are provisional and they still show the scale. Satflow tracked more than 6,300 inscriptions moved to safety across 109 wallets, and put the losses at around 22 BTC at floor prices, an estimate he said would be revised.
+      </p>
+
+      <p>
+        One warning that has nothing to do with cryptography. Update only through Ledger Wallet, and remember that Ledger will not call you, message you, or ask for your 24 words. Every incident like this produces a wave of accounts on X posing as Ledger support, and Ledger's own post on December 13 asking affected users to contact support is exactly what they gather under. If someone asks you to validate, sync or restore a wallet by typing in a seed phrase, the answer is no and the conversation ends there.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">How much is gone, and how much is exposed</h2>
+
+      <p>
+        The loss figures depend on who is counting and none of them agree. Galaxy Research first identified 22 Taproot addresses emptied between December 1 and 10, holding 1.1 BTC, each having signed 61 or more inputs. By the evening of December 11 it had revised that to 25 sweeps and 5.67 BTC, including a 2.45 BTC sweep on December 5 that its first pass missed. Bitquery counts three groups and arrives at 521 wallets and 8 BTC, with the honest caveat that the chain neither proves a theft nor identifies the signing device. The analyst mononautical put the swept total at around 11.5 BTC. Ledger itself said on December 11 that roughly 1 BTC had been identified in transactions consistent with exploitation and has not updated that number since. The methods differ, the sets overlap, and there is no defensible total.
+      </p>
+
+      <p>
+        The exposure estimate is the number I would keep. Galaxy screened for Taproot addresses that had signed 55 or more inputs and found about 52,000 of them holding 1,211 BTC. That count includes addresses signed by any device and any software, so Galaxy treats it as a ceiling for Ledger users rather than a list of victims. It is also the honest size of the thing. 1,211 BTC is about 0.006% of supply. To the market that is a rounding error. To whoever held it, it is everything.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What this changes about self-custody</h2>
+
+      <p>
+        If you are not sure whether the account you hold is Taproot, the check takes about two minutes and requires handing nothing to anyone. Open Ledger Wallet and look at the Bitcoin accounts. Taproot addresses begin with bc1p, Native SegWit with bc1q. If that account has ever sent and the app was older than 2.6.0, treat the whole account as exposed. Ledger's help centre has a guide for exactly this, and any public block explorer will tell you from the record whether an address has spent.
+      </p>
+
+      <p>
+        "Not your keys, not your coins" needs an addendum, and the last three weeks have been a demonstration of what it says. Your key is a secret you keep, and it is also something your signatures describe out loud, in public, permanently. A hardware wallet is very good at keeping the secret. The chain is very good at keeping every word the secret ever said. This time the leak was six bits and a rounding step inside a memory allocation, and it took a researcher helping drained holders to get anyone to look. In August it was a compile-time check that quietly swapped a hardware random generator for software, and that <a href="/insights/coldcard-exploit-client-advisory" class="font-semibold text-slate-900 hover:underline">cost Coldcard holders 1,816 BTC</a> before anyone connected the dots.
+      </p>
+
+      <p>
+        No regulator is going to make anyone whole here either. MiCA governs who may hold your coins for you. It has nothing to say about whether a device's random numbers were uniform. The lessons that actually transfer are smaller and more useful. Check the Ledger you retired as well as the one on your desk, because a Nano S in a drawer can carry an old Taproot account for years. Stop reusing addresses, because reuse was the multiplier that turned a marginal bias into a recoverable key. And when the next advisory says update first and move second, do it in that order.
+      </p>
+
+      <p>
+        Ledger's advisory gave holders one day to learn about the flaw and then three weeks so far to act on it. The signatures do not expire and they do not get embarrassed. They are on the chain, in the clear, waiting for whoever does the arithmetic.
+      </p>
+    </section>
+
+    <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+      <div>
+        <h3 class="text-xl font-bold text-slate-900 mb-1">Not sure whether your bc1p account is exposed?</h3>
+        <p class="text-slate-600 text-sm">We walk EU holders through Ledger account checks, Taproot migration and multisig rebuilds, in the right order, before anything moves.</p>
+      </div>
+      <a href="/#contact" class="shrink-0 inline-block bg-slate-900 text-white font-semibold px-6 py-3 rounded-xl hover:bg-slate-700 transition-colors">Get in touch</a>
+    </div>
+  </article>
+</Layout>

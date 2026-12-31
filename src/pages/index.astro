@@ -83,6 +83,20 @@ import Layout from '../layouts/Layout.astro';
 					</a>
 				</div>
 				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
+					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Bitcoin Security</span>
+					<h3 class="text-2xl font-bold mb-3">
+						<a href="/insights/ledger-taproot-flaw-old-device-migrate-safely" class="hover:underline">
+							Ledger Taproot Flaw: Your Seed Phrase Is Fine, Your bc1p Key Is Not
+						</a>
+					</h3>
+					<p class="text-slate-600 mb-6 leading-relaxed">
+						Ledger's Bitcoin app signed Taproot transactions with a nonce that always leaked six bits of itself. If you ever spent from a bc1p account on an app older than 2.6.0, the signatures that expose that key are already publi
+					</p>
+					<a href="/insights/ledger-taproot-flaw-old-device-migrate-safely" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
+						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
+					</a>
+				</div>
+				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
 					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Self-Custody</span>
 					<h3 class="text-2xl font-bold mb-3">
 						<a href="/insights/21bitcoin-yield-vs-self-custody" class="hover:underline">
@@ -121,20 +135,6 @@ import Layout from '../layouts/Layout.astro';
 						Mempool fees are sitting at the minimum, so the structural work you have been putting off — consolidating dusty UTXOs, setting up and rehearsing multisig, opening Lightning channels — costs a fraction of what it does in 
 					</p>
 					<a href="/insights/cheap-fee-window-consolidate-utxos" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
-						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
-					</a>
-				</div>
-				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
-					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Security Advisory</span>
-					<h3 class="text-2xl font-bold mb-3">
-						<a href="/insights/coldcard-exploit-still-running" class="hover:underline">
-							The Coldcard Exploit Is Still Running — and the Migration Is Where Victims Fail
-						</a>
-					</h3>
-					<p class="text-slate-600 mb-6 leading-relaxed">
-						The firmware is patched and the bug is fixed, yet the sweeps continue. Roughly 1,816 BTC has been drained so far and about 90% of it sits unmoved. Here is the migration playbook — and the four places it goes wrong.
-					</p>
-					<a href="/insights/coldcard-exploit-still-running" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
 						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
 					</a>
 				</div>
