@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Extreme Fear Is the Best Time for First Self-Custody | banitama">
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Self-Custody</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Extreme Fear Is the Best Time for First Self-Custody. Not Because You Called the Bottom.
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        The Fear and Greed Index has gone 49 straight days without leaving Extreme Fear and printed 5 four times in December. Everybody is arguing about the bottom. I want to talk about the twenty minutes that decide whether you own bitcoin or a claim on an exchange.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-12-31">December 31, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        The Fear and Greed Index read 19 when I checked it this morning. Yesterday it was 10. On December 9, 10, 11 and 15 it printed 5, the lowest score the index has given in the eight years it has published daily readings. It has now been below 25 for 49 days in a row, which ties the COVID crash of March 2020 for the third-longest streak on record, behind the 74 days of 2022. December averaged 10.0, a rounding error behind February for the worst month this index has ever recorded.
+      </p>
+
+      <p>
+        Bitcoin trades near $49,300 as I write this. It opened the year at $87,648, so it is down 44 percent, and it sits 21 percent above the $40,832 of December 5. You may have bought your coins at $96,000 in January. Nothing in the rest of this article cares about that. If you have been meaning to set up custody, you have had 172 Extreme Fear readings this year to think about it and 49 of them in a row.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Custodian risk does not show up in a bull market</h2>
+
+      <p>
+        I am not going to tell you whether $40,832 was the bottom, because I do not know and neither does anybody with an index. What I know is narrower. Custody decisions get made on calm days, but custody failures never happen on calm days. Celsius stopped withdrawals on June 12, 2022, when the index read 14. Six days later it printed 6. FTX filed for chapter 11 on November 11, 2022, when the index read 25. In both cases the people who lost money were not the ones who bought the top. They were the ones who still had their coins on the platform when the music stopped, and who found out that an exchange balance is a claim on a company, not a title to anything.
+      </p>
+
+      <p>
+        I am not forecasting that your exchange is the next Celsius. Most of them are not. The point is that you do not get to pick the day. You get to pick the side of that risk you stand on, and you can pick it today, while withdrawals are processing and the support queue is empty. You cannot pick it on the morning your withdrawal is paused.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">An exchange balance makes panic a two-tap decision</h2>
+
+      <p>
+        In a year where the price falls 44 percent and the index sits at single digits, the temptation is to sell first and think later. An exchange account is built for that. Custody puts a deliberate speed bump between the impulse and the coins. The keys live at an address that only the seed in your drawer can move, there is no margin call waiting, and no lending desk is earning a yield on your balance while you sleep. On a night when every chart is red and the index is at 5, that speed bump is the distance between a bad thought and a bad trade, and it is worth twenty minutes of work on a calm afternoon.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The plumbing is at the floor and nobody is watching</h2>
+
+      <p>
+        Block 982,521 was the tip when I checked. Mempool.space showed 1 sat/vB for a half-hour confirmation, 2 sat/vB for the next block, and 1 sat/vB as the relay minimum. A first withdrawal is a boring transaction, one input and two outputs, roughly 140 vBytes. At 1 sat/vB the miner fee on it is 140 sats, seven cents at today's price. Send a test transaction first and then move the rest, and you have still spent under a dollar to rearrange custody of something worth thousands.
+      </p>
+
+      <p>
+        When I <a href="/insights/cheap-fee-window-consolidate-utxos">wrote about the fee floor</a> in October, the fastest rate was 4 sat/vB. It is 2 now. The mempool is empty because nobody is in a hurry, and nobody is in a hurry because everybody is scared. Nobody rings a bell when a window like this shuts. You find out afterwards, when the queue is back and your withdrawal is sitting in it.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What a first setup actually looks like</h2>
+
+      <p>
+        First custody is not complicated. It is just unforgiving about the order of operations, so here is the order I would use.
+      </p>
+
+      <p>
+        Buy the signing device from the manufacturer. Not a marketplace listing, not a reseller who opened last month, not an auction site. The <a href="/insights/ledger-reseller-attack">Ledger reseller attack</a> in October made that the minimum rather than a paranoid preference. If you have spent more time comparing chips than thinking about the box, read the <a href="/insights/hardware-wallet-supply-chain-safety">supply-chain guide</a> first.
+      </p>
+
+      <p>
+        Then ask how the device generates its seed. The <a href="/insights/coldcard-exploit-still-running">Coldcard Mk3 firmware defect</a> is why that question is on the list now. A device with a broken random number generator gives you a seed that looks random and is not. If you want the vendor out of that equation entirely, roll your own entropy with dice and check the result with a tool you can read.
+      </p>
+
+      <p>
+        Write the seed down by hand, on paper or on steel. Do not photograph it, do not type it into a computer, do not park a copy in a password manager or a cloud drive. There is no support agent, no wallet app and no website that needs it.
+      </p>
+
+      <p>
+        Test the backup before you trust it. Restore the words onto a clean device, or onto the same one after a wipe. A seed you cannot read back is not a backup. It is a sentence you think you wrote.
+      </p>
+
+      <p>
+        Then send a test amount. A small pile of sats, the size of a mistake you can shrug at. Confirm it arrives, confirm the address on the device screen matches the one you pasted, and only then move the rest. The first transaction off an exchange is where you find out whether you understood the process. That lesson is cheap with pocket change and expensive with your whole balance.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The part where fear makes you easy to rob</h2>
+
+      <p>
+        Every drawdown brings out a fresh crop of helpers. An app with the right logo in your phone's store, a recovery specialist on Telegram, a polite stranger offering to walk you through the setup, a website that wants your seed to check whether it was exposed in the latest breach. I have one rule that handles all of them. Anyone who asks for your seed is stealing from you. There is no support desk and no inspection service, and nobody legitimate will ever ask. Brazilian police pulled R$8.7 million out of self-custody wallets this year without breaking a single key, because they <a href="/insights/brazil-seizure-self-custody">found the seed phrases</a>. That is how much power twelve words hand to anyone who sees them.
+      </p>
+
+      <p>
+        Regulation is where I part ways with half the internet. <a href="/insights/mica-fully-enforceable-self-custody">MiCA is fully enforceable</a>, the registers are public, and none of it touches your right to hold your own keys. But the exchange knows your balance, and <a href="/insights/swedish-bitcoin-holders-caught-between-mica-and-skatteverket">under DAC8 it reports it</a>. Self-custody does not make you invisible, and anyone who tells you otherwise is selling something. It does move the one thing that decides who can spend your coins from a company's database into a seed that exists in your house.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What will not come back</h2>
+
+      <p>
+        The index will leave Extreme Fear eventually, without a headline, the way it has every previous time. What will not come back is the part of December that made this cheap. Block space at 1 sat/vB, a quiet chain, an empty support queue, and the last week of a year that spent 172 of its days terrified about the price.
+      </p>
+
+      <p>
+        June 2022 did not punish people for being wrong about bitcoin. It punished the ones who had left the timing decision with somebody else. The index has printed a 5 six times this year and once in the eight years before it. You can read that as a warning about the market. I read it as a warning about where your coins are sleeping.
+      </p>
+    </section>
+
+    <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+      <div>
+        <h3 class="text-xl font-bold text-slate-900 mb-1">Taking custody for the first time?</h3>
+        <p class="text-slate-600 text-sm">We walk clients through device verification, seed backup, the test transaction and a full recovery rehearsal, in one calm session.</p>
+      </div>
+      <a href="/#contact" class="shrink-0 inline-block bg-slate-900 text-white font-semibold px-6 py-3 rounded-xl hover:bg-slate-700 transition-colors">Get in touch</a>
+    </div>
+  </article>
+</Layout>
