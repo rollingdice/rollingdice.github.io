@@ -1,0 +1,153 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Bitcoin Protocol</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Bitcoin's Quantum Migration Is Voluntary Now. That Is the Whole Problem.
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        Matt Corallo accepted the Hashstone change on December 30, and the last mandatory piece of the quantum design is gone. An opt-in migration defers the move until the day it becomes urgent.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-12-31">December 31, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        On December 30, Matt Corallo answered the argument that had been running all month. Waystone, the quantum upgrade design Pieter Wuille posted on December 17, would now allow a wallet to spend from the new address type with today's secp256k1 signature alone. Hashstone, the rival posting from James O'Beirne on December 19, had wanted exactly that. A consensus change needs broad agreement, Corallo wrote, and an output type that demands a stronger signature in every branch would not get it. Within hours Hunter Beast, a BIP-360 co-author, said the two designs had largely converged.
+      </p>
+
+      <p>
+        So no. Nobody is going to force you to move your coins. Three accompanying drafts from that group landed about a month ahead of the end-of-January 2027 target the nine signers of the December 3 statement had set for themselves. None of the three has a BIP number. None is in Bitcoin Core. No activation date exists, nothing has been activated since this process started, and nobody has broken Bitcoin's signatures. That is the status on the last day of 2026.
+      </p>
+
+      <p>
+        Which means a P2MR address, the bc1z kind, is not automatically a quantum upgrade. It can be a privacy upgrade, a key-hiding upgrade, and nothing more, if the wallet that owns it spends with secp256k1 and never touches the post-quantum path. I understand why Corallo made that trade. I still think it decides whether any of this works.
+      </p>
+
+      <p>
+        If the answer were the whole story I could stop here. It is not. The tripwire fight and the signature choices are covered in <a href="/insights/pqc-tripwire-dropped-what-it-means-for-holders" class="text-slate-700 underline hover:text-slate-900">the PQC tripwire piece</a>. What December did not settle is what happens to a coin whose owner never takes either option. That question is where the comfortable arguments run out, and where making migration voluntary starts to look like a bet on human behavior.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Three different questions sold as one</h2>
+
+      <p>
+        What everyone calls the quantum migration is three questions wearing one name, and only one of them is about forcing anyone.
+      </p>
+
+      <p>
+        The address format comes first. BIP-360, Pay-to-Merkle-Root, is the draft output type that drops Taproot's key-path spend so the public key is not printed on chain the moment you receive. Addresses start with bc1z. No BIP-360 coins exist on mainnet, and the December proposals use it as the container for whatever signatures get chosen. I walked through the mechanics in <a href="/insights/quantum-bitcoin-post-quantum-upgrade-race" class="text-slate-700 underline hover:text-slate-900">the post-quantum upgrade race piece</a>.
+      </p>
+
+      <p>
+        The signature scheme is the second. SHRINCS, the hash-based option, got the number BIP-363 on December 15 and is still under review. P-521, a larger elliptic curve, sits in the design as the transitional option because it keeps signatures small and keeps BIP-32 key derivation working. For something meant to be temporary, its runway is already being measured. Five US agencies put out a joint statement on December 30 recommending the phaseout of a class of elliptic curves that includes the one Bitcoin uses. None of that changes Bitcoin's rules. It does tell you how much runway the transitional option has. Hash-based signatures are the conservative choice and they are enormous. Elliptic curves are compact and they are the thing a quantum computer attacks. Bitcoin is trying to have both for a while.
+      </p>
+
+      <p>
+        Migration policy is the third, and it is the only one with anything to say about compulsion. Someone has to decide what happens to the coins nobody moves. Freeze them after a deadline, leave them for whoever can break the keys, release them slowly, auction them, or recognize owners by some other proof. No option is close to agreement. Mark Erhardt said on December 5 that proposing a new output type is not a position on the migration timeline or on whether stranded coins get burned or stolen, and the December 7 design explicitly takes no group position on it.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">BIP-361 is a draft, not a deadline</h2>
+
+      <p>
+        Every story about forced migration traces back to one document. BIP-361, Post Quantum Migration and Legacy Signature Sunset, by Jameson Lopp, Christian Papathanasiou, Ian Smith, Joe Ross, Steve Vaile and Pierre-Luc Dallaire-Demers. It is not one of the December documents. The number was assigned on February 11, 2026, the text merged into the BIPs repository on April 14, and the file has not changed since a correction the following week folded the old Phase C into Phase B.
+      </p>
+
+      <p>
+        What it says. Phase A arrives 160,000 blocks after activation, roughly three years, and it stops anyone sending to quantum-vulnerable addresses. After that, coins can only move from an old script type to a post-quantum one. Phase B arrives two years after Phase A, which the abstract calls a flag day five years after activation. ECDSA and Schnorr spends then have to satisfy a quantum-safe rescue proof, something the real owner knows and a quantum attacker would not. BIP-32 wallets with hardened derivation are the example. For early pay-to-public-key outputs the authors say they do not believe a rescue protocol is possible at all, and they point to a separate Hourglass-style rule for those.
+      </p>
+
+      <p>
+        Two things keep BIP-361 from being a countdown. Its header lists the required signature BIP as TBD, and that document is still a draft under the name BIP-363. The text also carries no activation method and no date. Lopp wrote in Bitcoin Magazine in September that nobody is claiming it should be activated today or soon. The same Lopp posted on Delving Bitcoin on November 30, as statoshi, that once ECDSA is retired there should be as many recovery options as Bitcoin can stomach supporting. That is a different mood from the people reading BIP-361 as a schedule.
+      </p>
+
+      <p>
+        So the part of the headline that scares people is the part with no clock on it. If a service tells you the deadline exists, it is selling something. If a migration service asks for your seed phrase, it is stealing your coins. No legitimate move will ever need the words.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Nearly a million coins moved without being forced</h2>
+
+      <p>
+        While the proposals argued, the chain answered the question on its own. CryptoQuant counted the bitcoin sitting in addresses with visible public keys and found 7.27 million on December 3. By December 13 the figure was 6.35 million. About 919,000 bitcoin left the exposed set in ten days. Binance shifted roughly 506,000 of it and Upbit about 200,000. Even after all that, more than 30 percent of the supply still sits behind a public key that is already on chain.
+      </p>
+
+      <p>
+        Earlier in the same stretch, CoinDesk reported that about 3,400 bitcoin had left 68 addresses holding mining rewards from December 2009 to June 2010. Most were pay-to-public-key, the oldest and most exposed output type, and the coins went to P2WSH and P2WPKH addresses where the public key stays behind a hash until the next spend. Arkham put the value moved around $183 million. The roughly 1.1 million coins attributed to Satoshi did not move at all.
+      </p>
+
+      <p>
+        Nobody forced any of that either. What happened in the first week of December was an alarm sequence. Anthropic published four papers describing a theoretical quantum attack on the lattice problems under ML-KEM and ML-DSA, and the cryptography incident review group that read them concluded the same day that they fall far short of compromising the standards. Three US agencies said AI companies had disclosed discoveries affecting some cryptography in use, while judging that there was no immediate and widespread threat. Eight companies, Amazon through Oracle, signed a two-sentence statement backing the federal move to post-quantum algorithms. Anthropic and OpenAI jointly acknowledged that their unreleased models had found weaknesses in internet cryptography during testing, and said the post-quantum standards were unaffected. Tim Ruffing wrote on December 12, citing New York Times reporting, that the weakness is in elliptic-curve cryptography and that "we can assume that it needs no quantum computer." He also said nobody knows how bad it is.
+      </p>
+
+      <p>
+        Exchange risk desks do not get to ignore a week like that. They also do not hold coins under the same constraints you do. A custodian sitting on half a million addresses has to act on a possibility. A holder with half a bitcoin can wait for proof. That gap is how an opt-in migration ends up happening anyway, before any rule, before any proof.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What a forced migration would cost in block space</h2>
+
+      <p>
+        Suppose the sunset camp gets its way eventually. The first bill is not a rule, it is a fee market. Chaincode's estimate, cited in Lopp's survey of the debate, is that moving every UTXO would take about 76 to 142 days if the migration used all block space, and 305 to 568 days at a quarter of it.
+      </p>
+
+      <p>
+        Then there is size. A stateful SHRINCS signature is 548 bytes against the 64 bytes of a Schnorr signature today. The stateless version runs to 5,777 bytes. In whole transactions the estimate comes to 20 to 30 percent larger with P-521, about double with stateful SHRINCS, and about ten times with the stateless variant. The stateful one carries a risk of its own, because the wallet has to use each signing index exactly once. Restore an old backup, or share a key between two devices, and you can reuse one, which puts funds at risk of forgery. The stateless one removes that requirement and adds signing time. A reported test took 40.5 seconds on a DIY development board against under five seconds on a newer hardware wallet.
+      </p>
+
+      <p>
+        The software plumbing is not there either. In a December 28 draft, developer Jean Pablo proposed dedicated P2MR fields in the PSBT format after finding that five of six applications and libraries rejected a test file that reused Taproot fields. All six could read it with the dedicated fields. Specification review, Core integration, wallet and exchange support, and network activation could take a year or more. That is an estimate from the people doing it, not a schedule.
+      </p>
+
+      <p>
+        So when somebody asks whether a deadline would force a migration, the deadline would be the cheap part. The notice period is the easy promise. The bill is months of block space at premium rates, a wallet upgrade for everyone, and a signature scheme that has to avoid being weaker than the one it replaces. The rule is the easy decision. Everything the rule triggers is the expensive one.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What you can do now, and one thing you must not</h2>
+
+      <p>
+        There is no quantum-safe address on mainnet to move to. BIP-360 is a draft. SHRINCS is a draft with a number. The drafts defining the new signature types have no reference code. An address starting bc1z is not protected by any activated rule today, and the guidance from the people tracking this process is to not send funds there yet. Under the rules in force on December 31, an output at such an address can be spent by anyone who knows the address. I will keep saying that until it stops being true.
+      </p>
+
+      <p>
+        What does work today is address hygiene, and it is the same advice I gave in October. Never reuse an address. Keep long term cold storage in bc1q, which hides the public key until you spend. And treat any coin sitting in an exposed output type, an early mining P2PK output, a heavily reused address, a Taproot output you received into, as your migration shortlist. I went through the full exposure logic in <a href="/insights/quantum-exposure-6-point-4-million" class="text-slate-700 underline hover:text-slate-900">the 6.4 million piece</a> and the derivation tree in <a href="/insights/bitcoin-quantum-recovery-tool-seed-phrase" class="text-slate-700 underline hover:text-slate-900">the quantum recovery tool piece</a>.
+      </p>
+
+      <p>
+        And the warning. Voluntary migration is already a scam surface. A company that offers to protect your coins from quantum computers will ask for your seed phrase, and that is the whole attack. BIP-361 is a document with no activation and no date. Nobody is going to knock on your door with a deadline.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Who actually holds the clock</h2>
+
+      <p>
+        The deadline that matters is not in the BIPs repository. Google Quantum AI's March 2026 analysis put the cost of breaking the 256-bit elliptic curve problem at under 1,200 logical qubits, which on superconducting hardware means under half a million physical qubits running for minutes. No such machine exists. Adam Back has put the practical threat 20 to 40 years out. BIP-361 itself warns that a quantum attacker could compute keys and then wait months before spending any of them, so we might learn that Q-Day happened by counting missing coins. The protocol debate will run through 2027 and probably much longer, and the three drafts from December are still in a developer staging repository with two of them lacking reference code.
+      </p>
+
+      <p>
+        I am not going to put a year on it either. The point of an opt-in migration is that the protocol trusts you to move before the risk arrives. Satoshi's million coins are the control group. They have not moved since they were mined, and no forum post is going to move them. If that trust is misplaced, the machine does not get a soft fork vote. It just gets the keys.
+      </p>
+
+      <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Audit Your Custody Posture</h4>
+          <p class="text-sm text-slate-600">If some of your coins sit in exposed output types, a custody review can sort them into a migration shortlist before any of this becomes urgent.</p>
+        </div>
+        <a href="https://cal.com/banitama/15min" class="px-6 py-3 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition-colors uppercase tracking-wider text-center shrink-0">
+          Book Audit
+        </a>
+      </div>
+
+      <p class="text-sm text-slate-500 mt-8 leading-relaxed">
+        <strong>Sources:</strong> <a href="https://chainexpress.net/2026/12/31/bitcoins-waystone-and-hashstone-proposals-converge-on-keeping-legacy-signatures-optional/" class="text-slate-700 underline hover:text-slate-900">Chain Express: Waystone and Hashstone converge on keeping legacy signatures optional</a> · <a href="https://bitcoin-institute.org/entries/analysis/2026-12-03-bitcoin-post-quantum-migration-status/" class="text-slate-700 underline hover:text-slate-900">Bitcoin Institute: Bitcoin's post-quantum upgrade, all that's left is agreement</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" class="text-slate-700 underline hover:text-slate-900">BIP-361: Post Quantum Migration and Legacy Signature Sunset</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" class="text-slate-700 underline hover:text-slate-900">BIP-360: Pay-to-Merkle-Root</a> · <a href="https://qdayindex.com/learn/bip-361/" class="text-slate-700 underline hover:text-slate-900">QDay Index: BIP-361 explained</a> · Related: <a href="/insights/quantum-bitcoin-post-quantum-upgrade-race" class="text-slate-700 underline hover:text-slate-900">The Post-Quantum Upgrade Race Is Real</a>
+      </p>
+    </section>
+  </article>
+</Layout>
