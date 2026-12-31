@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Bitcoin Privacy</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        The 35-Cent Attack — Why Your Node's IP Betrays Your Wallet, and How to Fix It
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        A Bitcoin Core contributor tied wallet addresses to node IPs for 18 to 34 cents a try, 30 for 30 in the lab. The leak has been on the issue tracker since 2014. Here is what fires it and what closes it.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-12-31">December 31, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        On November 25, Abubakar Sadiq Ismail, a Bitcoin Core contributor who posts as ismaelsadeeq, published a write-up on Delving Bitcoin titled Exploiting Wallet Rebroadcast to Link Addresses to Node IPs and More. He built a lab out of stock Bitcoin Core nodes on regtest, planted a tiny low-fee payment in each of five wallets, attached a fresh listening peer to every candidate node, and waited. Across six trials and 30 attributions, the spy named the right node every single time. The whole thing ran on payments of 18 to 34 cents each, at the bitcoin price of about $59,000 on the day he published.
+      </p>
+
+      <p>
+        Nobody lost coins. That is the first thing to get straight. This attack does not touch your keys or your UTXOs. It links an address you own to the internet connection of the machine watching that address, which is usually the machine you keep in your house. An IP address points to an ISP, a city, and sometimes a front door. If you run a node because you want your bitcoin activity to stay yours, this is the leak that undoes it.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The signal is a timer you already had running</h2>
+
+      <p>
+        When a transaction sits unconfirmed in a Bitcoin Core wallet for 12 to 36 hours, the wallet announces it to its peers again. That behaviour covers transactions the wallet sent and transactions it only received. It exists for a good reason, since a stuck payment deserves another push. The problem is that no ordinary relay does the same thing. A node that is merely relaying an old mempool transaction will not re-announce it to a peer that connected a minute ago. So when the timer fires, the one node that speaks up is the node whose wallet recognizes the address.
+      </p>
+
+      <p>
+        An attacker turns that into a probe. Pick a confirmed address that has already been used. Build a transaction paying it an output just above the dust threshold, with the minimum relay fee of 0.1 sat/vB, so it relays fine and confirms almost never. Connect a fresh peer to each candidate node. Somewhere between 12 and 36 hours later, one of them tells the spy about the planted transaction, and the attacker has the IP. The older LinkingLion style attack was passive and gave a noisy guess, because Core uses randomised timers for peer announcements. The rebroadcast is deterministic by comparison. A small-mempool relay can still produce a false positive, so the signal is not perfect on a messy network, but it is close enough to be useful.
+      </p>
+
+      <p>
+        Everything above is a lab result on regtest. Ismail has not measured it on mainnet, and he calls the risk theoretical for now. I would not take comfort from that word. A sub-dollar attack is exactly the kind a motivated observer can run at scale, and quiet surveillance leaves no incident report behind.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What thirty cents buys</h2>
+
+      <p>
+        At about $59,000 per bitcoin, one planted payment runs 309 sats for a native segwit output, 346 sats for taproot, and 569 sats for legacy. That is 18 cents, 20 cents, and 34 cents, depending on the address type you target. Ismail modelled each planted transaction as one input and two outputs. Thirty-five cents is the headline. The floor is closer to a fifth of a dollar.
+      </p>
+
+      <p>
+        Blind planting is wasteful, so an attacker filters first. Wallet fingerprinting reads the wallet software off a transaction's construction, things like input ordering, where the change output sits, nVersion, locktime, and anti-fee-sniping behaviour. Cluster the on-chain spends, keep the ones that look like a Core wallet made them, and only plant against those addresses. Ismail also notes that non-listening nodes are not safe. Many sit behind NAT and cannot be dialled, but if the attacker runs listening nodes across a wide spread of netgroups and ASes, those nodes dial out and become inbound peers, and the same attribution applies.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Who inherits the leak</h2>
+
+      <p>
+        The bug lives in the Bitcoin Core wallet, and it fires on watch-only wallets just as happily as on hot ones. Watch-only matters because IsMine in Core checks script membership and not key ownership. So anything that loads addresses into a Core wallet carries the leak. Ismail lists Bitcoin Core and Bitcoin Knots, Sparrow in Bitcoin Core mode, Specter Desktop, Liana on a bitcoind backend, Fully Noded, Gordian Wallet, JoinMarket and Jam, Lily Wallet, Electrum Personal Server, Caravan on a local bitcoind, bwt, and Eclair.
+      </p>
+
+      <p>
+        That list matters for a second reason. The attack pins the node whose wallet recognizes the address, and that node may not belong to the person who owns the coins. An exchange, a shared service, or a watch-only server can be the one that answers the probe. Node identity is not proof of ownership, which will surprise operators who never touch the wallet software at all.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The two settings people reach for first</h2>
+
+      <p>
+        Private broadcast and Tor are the obvious candidates for anyone who thinks they are already covered. Neither one is.
+      </p>
+
+      <p>
+        Private broadcast only covers the first announcement. If you send a low-fee transaction with <code class="text-sm bg-slate-100 rounded px-1">-privatebroadcast</code> and it sits unconfirmed for 12 to 36 hours, the periodic resend falls back to <code class="text-sm bg-slate-100 rounded px-1">InitiateTxBroadcastToAll</code> and tells every peer. Even if your privately broadcast transaction confirmed cleanly, the attacker can plant a new low-fee payment against an address from that transaction and wait for the wallet to rebroadcast the planted one.
+      </p>
+
+      <p>
+        Tor only helps when the node has no clearnet peers at all. The rebroadcast path announces to every peer with no network filter, so a node that uses Tor for privacy and keeps any IPv4 or IPv6 connection will re-announce the planted transaction over clearnet and hand over its real IP. Only a node configured with <code class="text-sm bg-slate-100 rounded px-1">-onlynet=onion</code>, or the I2P equivalent, avoids that. Even then the address is linked to the node's onion identity, and an observer keeps that link too.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">How to fix it today</h2>
+
+      <p>
+        I have told clients for years to run their own node. I still do. What this disclosure changes is that the wallet bolted onto the node matters as much as the node.
+      </p>
+
+      <p>
+        Start by finding out whether your node has a wallet loaded at all. If <code class="text-sm bg-slate-100 rounded px-1">bitcoin-cli listwallets</code> comes back empty, there is no Core wallet watching anything and no rebroadcast timer to fire. Plenty of node operators are in that position by accident rather than design, and it is the cheapest version of safe. The moment you point Sparrow, Specter, or an indexer at your node in Core wallet mode, you leave it.
+      </p>
+
+      <p>
+        Next, the switch that kills the signal is <code class="text-sm bg-slate-100 rounded px-1">walletbroadcast=0</code> in bitcoin.conf, or <code class="text-sm bg-slate-100 rounded px-1">-walletbroadcast=0</code> at startup, followed by a restart. It sits first in Ismail's mitigation table for a reason. The cost is real, so do not half-read it. With wallet broadcasting off, your wallet also stops announcing your own new transactions. You relay those yourself with <code class="text-sm bg-slate-100 rounded px-1">sendrawtransaction</code>, using the hex from <code class="text-sm bg-slate-100 rounded px-1">gettransaction</code>. That is one extra command for a send and a manual step for every payment you make. If you run a loaded wallet on clearnet, take the two commands.
+      </p>
+
+      <p>
+        Third, if your node uses Tor, do it properly. <code class="text-sm bg-slate-100 rounded px-1">-onlynet=onion</code> or nothing. A mixed Tor and clearnet config is the worst of both, because you accept the Tor latency and still leak your home IP. Treat the onion identity as public as well.
+      </p>
+
+      <p>
+        Fourth, stop loading watch-only descriptors into a Core wallet if you can move the wallet somewhere else. Sparrow against a private Electrum server such as electrs uses a different backend and does not trigger Core's wallet rebroadcast. Be honest about the trade. With electrs running at home, the server that sees your addresses is yours. With a public Electrum server, you swapped one observer for another, and the new one sees every address you ask about.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The patches are not merged</h2>
+
+      <p>
+        No fix has shipped. PR 36482, opened on October 8 by Bitcoin Core maintainer Ava Chow, would only rebroadcast a transaction that had to be re-added to the node's mempool. On a planted payment that simply sits in the mempool, that removes the signal. Martin Zumsande pushed back in the same thread, saying the change only raises the cost of the active attack slightly. He described the bypass. Plant payment P. Replace it with a higher-fee transaction that spends a second attacker coin. Replace that one with a transaction spending only the second coin. Now P is valid again and sits in no mempool, while the victim's wallet still holds it as unconfirmed. Twelve to 36 hours later the wallet resubmits P, and to the victim's own node it is new again. Ismail agreed the bypass looks plausible.
+      </p>
+
+      <p>
+        Zumsande's alternative is to make rebroadcasting of incoming payments opt-in through PR 36398, paired with PR 36481, which adds a manual <code class="text-sm bg-slate-100 rounded px-1">rebroadcastwallettx</code> command. Ismail went further on November 26 and said rebroadcast should not be on by default at all. On December 8 he prototyped a branch that only rebroadcasts a package when at least one transaction in it belongs to the wallet and only when it is successfully submitted to the mempool. All of it is open discussion in issue 36403. Nothing is merged. Nothing is released. Separately, Bitcoin Core 32.1 on October 27 fixed different privacy problems in the experimental private broadcast feature, which tells you how much origin privacy work is still in flight.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What this actually tells you</h2>
+
+      <p>
+        Strip the numbers back and the story is familiar. Running your own node does not make you invisible, and the wallet you load into it leaks more than most people assumed. The lazy version of privacy advice, which is to say do not reuse addresses, does not save you here. Ismail writes it plainly. Even if you never reuse an address, the map still reveals an address-to-node association, because the wallet tracks everything it has ever generated.
+      </p>
+
+      <p>
+        The timeline is the part that should bother you. The issue for this exact behaviour was opened on March 8, 2014, titled Clients leak IPs if they are recipients of a transaction. It sat there for twelve years. What changed in November was a researcher with the patience to price it, simulate it, and publish the code. At thirty cents per probe, an observer with a budget does not need luck, only a loop.
+      </p>
+
+      <p>
+        Until a release ships, a node with a loaded wallet is worth about thirty cents to whoever is patient enough to spend it. The countdown starts the moment the dust lands.
+      </p>
+
+      <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Check Your Node Setup</h4>
+          <p class="text-sm text-slate-600">Get a structured review of your node, wallet backend, and network configuration, including whether your wallet software quietly leaks your IP.</p>
+        </div>
+        <a href="https://cal.com/banitama/15min" class="px-6 py-3 bg-slate-900 text-white font-semibold text-sm rounded-lg hover:bg-slate-800 transition-colors uppercase tracking-wider text-center shrink-0">
+          Book a Review
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs text-slate-400 leading-relaxed">
+        Sources: <a href="https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123" class="text-slate-500 underline hover:text-slate-700">Delving Bitcoin, "Exploiting Wallet Rebroadcast to Link Addresses to Node IPs and More"</a> by ismaelsadeeq (November 25, 2026, with replies through December 8); <a href="https://github.com/ismaelsadeeq/core-wallet-rebroadcast-research" class="text-slate-500 underline hover:text-slate-700">research code on GitHub</a>; <a href="https://github.com/bitcoin/bitcoin/issues/3828" class="text-slate-500 underline hover:text-slate-700">bitcoin/bitcoin issue 3828</a> (March 8, 2014); <a href="https://github.com/bitcoin/bitcoin/pull/36482" class="text-slate-500 underline hover:text-slate-700">PR 36482</a>, <a href="https://github.com/bitcoin/bitcoin/pull/36398" class="text-slate-500 underline hover:text-slate-700">PR 36398</a>, <a href="https://github.com/bitcoin/bitcoin/pull/36481" class="text-slate-500 underline hover:text-slate-700">PR 36481</a>, <a href="https://github.com/bitcoin/bitcoin/issues/36403" class="text-slate-500 underline hover:text-slate-700">issue 36403</a> (all open at the time of writing); <a href="https://cryptobriefing.com/bitcoin-core-dust-payment-ip-exposure" class="text-slate-500 underline hover:text-slate-700">Crypto Briefing coverage</a>. Related reading: <a href="/insights/wasabi-2-8-0-and-the-state-of-bitcoin-privacy-wallets-2026" class="text-slate-500 underline hover:text-slate-700">Wasabi 2.8.0 and the State of Bitcoin Privacy Wallets in 2026</a>. This article is for education only and is not security or legal advice.
+      </p>
+    </section>
+  </article>
+</Layout>
