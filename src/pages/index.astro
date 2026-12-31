@@ -69,6 +69,20 @@ import Layout from '../layouts/Layout.astro';
 			<h2 class="text-sm uppercase tracking-widest text-slate-500 font-bold mb-8">Latest Insights</h2>
 			<div class="space-y-6">
 				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
+					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Bitcoin Protocol</span>
+					<h3 class="text-2xl font-bold mb-3">
+						<a href="/insights/pqc-tripwire-dropped-what-it-means-for-holders" class="hover:underline">
+							The PQC Tripwire Is Gone. What Bitcoin's Post-Quantum Fork Fight Means for Holders
+						</a>
+					</h3>
+					<p class="text-slate-600 mb-6 leading-relaxed">
+						Ten developers built an off switch into their own proposal so a future soft fork could not be called a confiscation. Three weeks later the switch is gone and the promise moved into your wallet vendor's settings.
+					</p>
+					<a href="/insights/pqc-tripwire-dropped-what-it-means-for-holders" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
+						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
+					</a>
+				</div>
+				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
 					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Bitcoin Privacy</span>
 					<h3 class="text-2xl font-bold mb-3">
 						<a href="/insights/35-cent-attack-node-ip-betrays-wallet" class="hover:underline">
@@ -79,6 +93,20 @@ import Layout from '../layouts/Layout.astro';
 						A Bitcoin Core contributor tied wallet addresses to node IPs for 18 to 34 cents a try, 30 for 30 in the lab. The leak has been on the issue tracker since 2014. Here is what fires it and what closes it.
 					</p>
 					<a href="/insights/35-cent-attack-node-ip-betrays-wallet" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
+						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
+					</a>
+				</div>
+				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
+					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Markets</span>
+					<h3 class="text-2xl font-bold mb-3">
+						<a href="/insights/buying-the-dip-self-custody-moves" class="hover:underline">
+							Buying the Dip at $48,000 With Extreme Fear Everywhere
+						</a>
+					</h3>
+					<p class="text-slate-600 mb-6 leading-relaxed">
+						Bitcoin is worth less than half what it was in January, the fear gauge has spent seven weeks at the bottom of its range, and the US spot ETFs are closing their first losing year. None of that tells you where the price go
+					</p>
+					<a href="/insights/buying-the-dip-self-custody-moves" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
 						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
 					</a>
 				</div>
@@ -97,20 +125,6 @@ import Layout from '../layouts/Layout.astro';
 					</a>
 				</div>
 				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
-					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Bitcoin Security</span>
-					<h3 class="text-2xl font-bold mb-3">
-						<a href="/insights/ledger-taproot-flaw-old-device-migrate-safely" class="hover:underline">
-							Ledger Taproot Flaw: Your Seed Phrase Is Fine, Your bc1p Key Is Not
-						</a>
-					</h3>
-					<p class="text-slate-600 mb-6 leading-relaxed">
-						Ledger's Bitcoin app signed Taproot transactions with a nonce that always leaked six bits of itself. If you ever spent from a bc1p account on an app older than 2.6.0, the signatures that expose that key are already publi
-					</p>
-					<a href="/insights/ledger-taproot-flaw-old-device-migrate-safely" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
-						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
-					</a>
-				</div>
-				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
 					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Self-Custody</span>
 					<h3 class="text-2xl font-bold mb-3">
 						<a href="/insights/extreme-fear-leave-exchange-custodian-risk" class="hover:underline">
@@ -121,20 +135,6 @@ import Layout from '../layouts/Layout.astro';
 						The Fear and Greed Index has printed Extreme Fear for 49 straight days. In that stretch Binance was still reopening withdrawals, Mercado Bitcoin stayed frozen for 45 days and GOPAX for 52. Price gets the attention. Custo
 					</p>
 					<a href="/insights/extreme-fear-leave-exchange-custodian-risk" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
-						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
-					</a>
-				</div>
-				<div class="p-8 border border-slate-200 rounded-2xl hover:border-slate-400 transition-colors">
-					<span class="text-xs font-bold uppercase tracking-wider text-amber-500 mb-2 block">Self-Custody</span>
-					<h3 class="text-2xl font-bold mb-3">
-						<a href="/insights/21bitcoin-yield-vs-self-custody" class="hover:underline">
-							21bitcoin Pays Interest You Can Take in Bitcoin. It Is Not What the Headline Suggests
-						</a>
-					</h3>
-					<p class="text-slate-600 mb-6 leading-relaxed">
-						The Austrian app pays 1.21 percent a year, payable in sats. But the interest is on your euro balance, not your bitcoin, and it comes from a German bank deposit — not from lending your coins. That distinction is the whole
-					</p>
-					<a href="/insights/21bitcoin-yield-vs-self-custody" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 group">
 						Read Article <span class="group-hover:translate-x-1 transition-transform">&#8594;</span>
 					</a>
 				</div>

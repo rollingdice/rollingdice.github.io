@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <article class="prose prose-slate max-w-2xl mx-auto py-12 px-4 selection:bg-slate-100">
+    <header class="mb-10">
+      <a href="/" class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors inline-flex items-center gap-2 mb-6">
+        ← Back to Home
+      </a>
+      <span class="block text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">Bitcoin Protocol</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        The PQC Tripwire Is Gone. What Bitcoin's Post-Quantum Fork Fight Means for Holders
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed font-normal">
+        Ten developers built an off switch into their own proposal so a future soft fork could not be called a confiscation. Three weeks later the switch is gone and the promise moved into your wallet vendor's settings.
+      </p>
+      <div class="mt-6 flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-6">
+        <span class="font-medium text-slate-800">Sovereign Wealth Engineering</span>
+        <span>•</span>
+        <time datetime="2026-12-31">December 31, 2026</time>
+      </div>
+    </header>
+
+    <section class="space-y-6 text-slate-700 leading-relaxed">
+      <p>
+        On the morning of December 3, bitcoin fell about 15 percent and touched $50,926, its lowest price since August 2024. More than $2 billion of leveraged positions were liquidated in a day. The trigger was a press release. The NSA, CISA and the White House cyber office had said the day before that AI labs disclosed mathematical discoveries which "impact the security of some cryptography currently in use", while stressing that the discoveries "do not present an immediate and widespread threat". Cloudflare chief executive Matthew Prince told his followers to assume anything using RSA or elliptic curve cryptography was affected. Bitcoin signs every transaction with elliptic curve cryptography. The crypto fear and greed index went to 13. No algorithm was named and no key was shown to be broken.
+      </p>
+
+      <p>
+        Four days later, Antoine Poinsot and nine other developers published a design for a new Bitcoin output type and a path toward stronger signatures. I have watched this community argue over soft forks for years and I have never seen it move that fast. The design was rewritten and renamed Waystone on December 17, a rival called Hashstone appeared two days later, and the two sides converged on December 30. The piece that got argued over hardest had nothing to do with cryptography. It was a mechanism called the tripwire, and its removal is the part holders need to understand.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What the tripwire was</h2>
+
+      <p>
+        The December 7 design, from ten developers including Poinsot, Pieter Wuille and Matt Corallo, added a new address type built on BIP-360's Pay-to-Merkle-Root construction. Addresses of that kind start with bc1z and commit to a hidden tree of spending paths. A payment reveals only the path it used, so your public key stays off chain until you spend.
+      </p>
+
+      <p>
+        Inside that tree the group put two kinds of leaves. Post-quantum leaves accepted SHRINCS, a hash-based signature scheme whose security rests on SHA-256 alone, either by itself or combined with P-521, a larger elliptic curve. Elliptic curve leaves accepted P-521 by itself. PQC, the shorthand that has been in every headline since, stands for post-quantum cryptography. P-521 is not quantum-safe and the authors never claimed otherwise. It buys margin against conventional cryptanalysis improving, which is the threat that actually moved the market in December.
+      </p>
+
+      <p>
+        P-521 leaves created a problem the authors could see coming. Once coins sit in outputs secured by P-521, disabling those outputs later would freeze real money. So they wrote the disabling in on day one. The proposal designated a P-521 public key whose private key nobody knows, a nothing-up-my-sleeve point. If a valid signature for that key ever showed up in a block, it would prove someone can solve the discrete logarithm problem on P-521. From the next block, the network would accept spends from the new address type only with a SHRINCS signature.
+      </p>
+
+      <p>
+        That would strand anyone holding coins with no post-quantum path, so the design told wallet makers they had to give every output one. Wuille described the expectation plainly. Zero or more elliptic curve leaves, and at least one post-quantum leaf as an emergency exit.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">It was never a security feature</h2>
+
+      <p>
+        The authors repeated this every time someone misread it. Wuille wrote that the tripwire is not a security mechanism, since it can only be fired by an attacker who has already broken P-521 and chose to announce the break instead of quietly draining coins. Anyone who breaks P-521 will not ring the bell. What the tripwire did was enshrine the expectation that P-521-only spending would eventually be switched off, so that switching it off would read as a rule the network published in advance rather than a heist. Jonas Nick called it the best method the group knew to phase out insecure cryptography without risking confiscation.
+      </p>
+
+      <p>
+        A network that never commits to retiring a curve cannot retire it without taking someone's money, and a network that commits on day one has told every future holder what it will do. The tripwire tried to make the next confiscation fight unnecessary by making the outcome predictable.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">Why the tripwire died</h2>
+
+      <p>
+        Because enough people said no. The pushback was not unreasonable. It is a hard sell to tell someone their own coins could stop being spendable because their wallet vendor did not add a backup branch. Maxim Orlovsky asked whether this was a tripwire being imposed and posted an alternative without one. Antoine Poinsot said opt-in versions defeat the whole purpose, and Wuille agreed that a tripwire nobody has to accept is not useful. For ten days the proposal carried a mechanism its authors described as a device to set an unambiguous expectation that elliptic curve disabling would happen. Then the expectation itself was gone.
+      </p>
+
+      <p>
+        Wuille and the co-authors dropped it on December 17 in a post titled Waystone. Their reason, in their words. "We received a lot of push-back on this approach, and a migration like this cannot go anywhere without consensus and adoption, so we are dropping that aspect." They were candid about the trade. SHRINCS backups became optional. P-521 alone became an acceptable way to secure a bc1z output. Two days later Wuille wrote that "Waystone isn't a PQC migration to begin with", and described it as a proposal to move Bitcoin to P-521.
+      </p>
+
+      <p>
+        James O'Beirne published Hashstone on December 19 and made the concession Waystone was still refusing. His design kept P2MR, kept SHRINCS and P-521, and let holders keep signing with secp256k1 alone with a stronger path sitting in reserve. Gregory Maxwell backed it. Corallo pushed back hard, noting that a reserve path protects you only until someone learns your secp256k1 public key, which happens constantly through hardware wallet backups, multisig setups, and the single withdrawal address an exchange whitelists. Then the founder of the wallet maker Nunchuk, who supports Hashstone, pointed out the hole on the other side. Nobody could remove P-521 later without freezing coins either, and Waystone was about to let people rely on P-521 alone. If the point was retiring a curve without confiscation, dropping the tripwire removed the only rule that did it.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">The compromise of December 30</h2>
+
+      <p>
+        Corallo posted the answer on Delving Bitcoin on the afternoon of December 30. Waystone would allow standalone secp256k1 after all, and the group published three draft BIPs covering the output type, its scripting rules and Schnorr signatures for P-521. "A consensus change needs broad agreement, and an output type that requires a stronger scheme in every leaf would not have it," he wrote. The group would rather build on the agreement that exists and strongly recommend the stronger option than ship nothing.
+      </p>
+
+      <p>
+        He also gave the clearest statement of why anyone is doing this. Recent AI-assisted results put elliptic curve discrete logarithms in subexponential complexity classes, which would be the first real improvement on Pollard's rho since elliptic curve cryptography was invented in 1985. His next sentence was that there is no need to panic, because known algorithms do not come close to the 128-bit security level of secp256k1, and may never. The concern, as he put it, is that we are moving into territory where we have to reason about attacker incentives instead of relying on rock solid computational hardness.
+      </p>
+
+      <p>
+        What replaced the tripwire is a recommendation. In the same thread Corallo said the recommended default for wallets is a P-521 leaf and a SHRINCS leaf. Asked what stops a wallet vendor defaulting to the cheapest option, secp256k1 alone, he said it is all the more important that wallets pick sensible defaults and explain the tradeoffs to users who have never heard of any of this. Another poster put the problem more bluntly. Most people do not know what a public key is, and they will never know there was a debate.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What changed for you, and what did not</h2>
+
+      <p>
+        Nothing about your coins has changed yet, and one thing could cost you all of them this week. There is no post-quantum address type on Bitcoin. The Waystone BIP warns users not to send funds to P2MR outputs before activation, because today's rules do not require a signature to spend them. If anyone tells you to move coins to a bc1z address now, they are telling you to donate them.
+      </p>
+
+      <p>
+        The part that did change is who carries the risk. Under the December 7 design, every new output would have carried a post-quantum exit whether your wallet vendor liked it or not. Under the December 30 agreement it does not. Nobody can tell from a bc1z address which signature types it accepts, and a spend reveals only the path that was used, so exchanges, custodians and auditors will not know how many of their customers hold coins with a SHRINCS path. The closest thing to a post-quantum guarantee you will get is the default your wallet vendor picked. Ask them what it is. Ask whether a SHRINCS leaf is in the tree. Get the answer before you move coins, not after.
+      </p>
+
+      <p>
+        One technical trap is worth knowing before you configure anything. Any single leaf spends the output, so a tree holding P-521, SHRINCS and secp256k1 is only as strong as its weakest leaf. A Tamarin model published this month found that a hybrid spend can disclose a curve key that still unlocks a live curve-only leaf, and that the tripwire rules gave no guarantee of timely disabling in the first place. A reserve path is a convenience for today, not protection for tomorrow.
+      </p>
+
+      <p>
+        The only quantum work that pays right now is address hygiene, and it is boring. An attacker does not need a new signature scheme to take coins from an address you have already spent from, because the public key went on chain the moment you spent and stays there forever. Glassnode counted 3.73 million bitcoin in addresses whose keys are public through reuse on December 21. Galaxy put 6.88 million bitcoin in outputs with visible public keys in a December 17 note, worth around $350 billion at this week's price, including 1.71 million in early pay-to-public-key outputs and the roughly 1.1 million attributed to Satoshi. Fresh addresses that have never spent keep the key behind a hash, which is the only protection anyone has today. Taproot breaks that rule, because a bc1p address commits to a public key when it receives. For coins you do not plan to touch for a decade, native SegWit addresses starting with bc1q give you the better posture until something better ships.
+      </p>
+
+      <p>
+        Plan for two moves. The first is into the new address type, whenever it exists. Adam Back has said he expects SHRINCS in Bitcoin in 2028. Taproot took 22 months from numbered drafts to activation, which puts a similar pace at late 2028. The second move is when the network retires elliptic curves, and nobody has a date for that, because the mechanism for retiring them is what got deleted on December 17. If you hold bitcoin for a business, put both moves in a policy document with a review date, because your auditor will ask and "we will see" is not an answer.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What the market did not read</h2>
+
+      <p>
+        Nothing published since December 2 shows a working attack on secp256k1. The agencies' own language has been careful in both statements. Anthropic and OpenAI, whose models found the weaknesses, said the findings pose no immediate threat to the public. What changed is not the security of the curve. What changed is that a group of developers who disagree about almost everything agreed that stronger cryptography was worth building now. The Bitcoin Security Consortium, with BlackRock, Fidelity Digital Assets, Coinbase and Strategy among its members, pledged support for the work on December 7. Five custody migrations moved at least 604,431 bitcoin between December 2 and December 10, led by Binance and Upbit. On December 30 the NSA and four other US agencies named prime-field curves other than P-384 and P-521, which includes the one Bitcoin uses, as a category to replace quickly, and NIST's transition plan deprecates curves smaller than 384 bits and will disallow them after December 31, 2027, with narrow exceptions for verifying existing signatures. None of that names Bitcoin. All of it describes the world Bitcoin settles with.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">What I am watching</h2>
+
+      <p>
+        The drafts are due by the end of January 2027. The three published on December 30 already have an objection to answer from conduition about how Wayscript defines combinations of signature schemes and how it prices the cost of verifying a SHRINCS signature. SHRINCS itself is still an open pull request in the BIPs repository, BIP-363, with the authors' working specification revised again on December 29. A separate draft covers the wallet plumbing for P2MR transactions in PSBT, which is the part that decides how hardware wallets and multisig vaults handle any of this. No activation method, no threshold, no date.
+      </p>
+
+      <p>
+        The tripwire was a promise written on behalf of holders who do not exist yet, and it was removed by people who do. I understand the vote. A network that cannot agree to retire a curve also cannot agree to freeze a coin, and I would rather have a Bitcoin where nobody can switch off my address than a Bitcoin where a future soft fork decides what my keys are worth. What I do not like is that the same choice leaves the answer in a dropdown menu that nobody is required to explain. Your wallet vendor will pick a default. Ask what it picked, and read the answer before the next panic makes the decision for you.
+      </p>
+
+      <p class="text-sm text-slate-500 mt-8 leading-relaxed">
+        <strong>Sources:</strong> <a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" class="text-slate-700 underline hover:text-slate-900">Design for a Bitcoin cryptography upgrade (Dec 7)</a> · <a href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789" class="text-slate-700 underline hover:text-slate-900">Waystone (Dec 17)</a> · <a href="https://delvingbitcoin.org/t/waystone-updates/4108" class="text-slate-700 underline hover:text-slate-900">Waystone updates (Dec 30)</a> · <a href="https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835" class="text-slate-700 underline hover:text-slate-900">Hashstone</a> · <a href="https://galaxy.com/insights/research/bitcoin-post-quantum-pqai-upgrade-shrincs-p521-tripwire-satoshi-coins-2027" class="text-slate-700 underline hover:text-slate-900">Galaxy Research, Dec 17</a> · <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" class="text-slate-700 underline hover:text-slate-900">US government follow-up statement, Dec 30</a> · <a href="https://arxiv.org/pdf/2612.38273v1" class="text-slate-700 underline hover:text-slate-900">Tamarin analysis of the migration</a> · Related reading: <a href="/insights/quantum-exposure-6-point-4-million" class="text-slate-700 underline hover:text-slate-900">6.4 Million Bitcoin in the Quantum Crosshairs</a> and <a href="/insights/quantum-bitcoin-post-quantum-upgrade-race" class="text-slate-700 underline hover:text-slate-900">The Post-Quantum Upgrade Race Is Real</a>
+      </p>
+    </section>
+
+    <div class="mt-12 p-8 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between">
+      <div>
+        <h3 class="text-xl font-bold text-slate-900 mb-1">Address hygiene is the part you can fix now</h3>
+        <p class="text-slate-600 text-sm">A custody review covers address reuse, Taproot exposure, and what your wallet actually signs with. The migration has no date yet. Your exposure does.</p>
+      </div>
+      <a href="/#contact" class="shrink-0 inline-block bg-slate-900 text-white font-semibold px-6 py-3 rounded-xl hover:bg-slate-700 transition-colors">Get in touch</a>
+    </div>
+  </article>
+</Layout>
